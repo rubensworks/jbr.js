@@ -246,6 +246,7 @@ Any config changes require re-running the prepare step.
 * `queryRunnerEndpointAvailabilityCheckTimeout`: Timeout in milliseconds of each check if the SPARQL endpoint is available.
 * `queryRunnerUrlParams`: A JSON record of string mappings containing URL parameters that will be passed to the SPARQL endpoint.
 * `queryTimeoutFallback`: An optional timeout value for a single query in milliseconds, to be used as fallback in case the SPARQL endpoint hook's timeout fails. This should always be higher than the timeout value configured in the SPARQL endpoint hook.
+* `queryRunnerCountersUrl`: An optional URL of a JSON object of numeric counters, such as the bytes that a proxy between the federation engine and the sources passed on. The query runner reads it before and after each query, and adds the difference of each counter to `query-times.csv`, as its mean over the executions, with its minimum, maximum and standard deviation.
 
 ## License
 

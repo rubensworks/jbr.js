@@ -119,6 +119,7 @@ export class ExperimentLargeRdfBench implements Experiment {
   public readonly queryRunnerEndpointAvailabilityCheckTimeout: number;
   public readonly queryRunnerUrlParams: Record<string, any>;
   public readonly queryTimeoutFallback: number | undefined;
+  public readonly queryRunnerCountersUrl: string | undefined;
 
   /**
    * @param zenodoRecord - The Zenodo record of the LargeRDFBench Interoperable Edition to download from.
@@ -143,6 +144,8 @@ export class ExperimentLargeRdfBench implements Experiment {
    * @param queryRunnerEndpointAvailabilityCheckTimeout - The timeout of the availability check in milliseconds.
    * @param queryRunnerUrlParams - URL parameters to pass to the SPARQL endpoint. @range {json}
    * @param queryTimeoutFallback - A timeout in milliseconds for a single query, as fallback for the endpoint's timeout.
+   * @param queryRunnerCountersUrl - A URL of JSON counters, such as the bytes that a proxy between the federation
+   *                                 engine and the sources passed on, to read before and after each query.
    */
   public constructor(
     zenodoRecord: string,
@@ -165,6 +168,7 @@ export class ExperimentLargeRdfBench implements Experiment {
     queryRunnerEndpointAvailabilityCheckTimeout: number,
     queryRunnerUrlParams: Record<string, any>,
     queryTimeoutFallback: number | undefined,
+    queryRunnerCountersUrl: string | undefined,
   ) {
     this.zenodoRecord = zenodoRecord;
     this.datasets = datasets;
@@ -186,6 +190,7 @@ export class ExperimentLargeRdfBench implements Experiment {
     this.queryRunnerEndpointAvailabilityCheckTimeout = queryRunnerEndpointAvailabilityCheckTimeout;
     this.queryRunnerUrlParams = queryRunnerUrlParams;
     this.queryTimeoutFallback = queryTimeoutFallback;
+    this.queryRunnerCountersUrl = queryRunnerCountersUrl;
   }
 
   /**
@@ -541,6 +546,7 @@ export class ExperimentLargeRdfBench implements Experiment {
       additionalUrlParams: new URLSearchParams(this.queryRunnerUrlParams),
       timeout: this.queryTimeoutFallback,
       recoveryQuery: 'ASK { ?s ?p ?o }',
+      countersUrl: this.queryRunnerCountersUrl,
     }).runWithRawResults({
       async onStart() {
         // Collect stats
