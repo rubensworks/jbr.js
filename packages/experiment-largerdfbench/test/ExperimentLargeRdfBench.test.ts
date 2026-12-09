@@ -140,6 +140,7 @@ describe('ExperimentLargeRdfBench', () => {
       1_000,
       { a: 'b' },
       undefined,
+      undefined,
     );
   }
 
@@ -327,7 +328,7 @@ describe('ExperimentLargeRdfBench', () => {
       order = [];
       hookSparqlEndpoint = createHook(createProcessHandler(order, 'engine'));
       hookSources = [ createHook(createProcessHandler(order, 'A')), createHook(createProcessHandler(order, 'B')) ];
-      experiment = new ExperimentLargeRdfBench('123', [ 'A', 'B' ], [ 'C1', 'S1' ], true, {}, 0.2, 'seed', true, 60, hookSparqlEndpoint, hookSources, 'http://localhost:3001/sparql', 'http://localhost:3001/', [ 'http://localhost:4001/sparql' ], 3, 1, 0, 1_000, { a: 'b' }, 30);
+      experiment = new ExperimentLargeRdfBench('123', [ 'A', 'B' ], [ 'C1', 'S1' ], true, {}, 0.2, 'seed', true, 60, hookSparqlEndpoint, hookSources, 'http://localhost:3001/sparql', 'http://localhost:3001/', [ 'http://localhost:4001/sparql' ], 3, 1, 0, 1_000, { a: 'b' }, 30, 'http://localhost:8475/');
       jest.spyOn(experiment.httpAvailabilityLatch, 'sleepUntilAvailable')
         .mockImplementation(async(_context, url) => {
           order.push(`wait ${url}`);
@@ -373,6 +374,7 @@ describe('ExperimentLargeRdfBench', () => {
         additionalUrlParams: new URLSearchParams({ a: 'b' }),
         timeout: 30,
         recoveryQuery: 'ASK { ?s ?p ?o }',
+        countersUrl: 'http://localhost:8475/',
       }));
       expect(resultSerializerSerialize)
         .toHaveBeenCalledWith(Path.join(directory, 'output', 'query-times.csv'), 'AGGREGATE');
