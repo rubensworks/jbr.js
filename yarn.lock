@@ -16932,10 +16932,10 @@ spark-md5@^3.0.1:
   resolved "https://registry.yarnpkg.com/spark-md5/-/spark-md5-3.0.2.tgz#7952c4a30784347abcee73268e473b9c0167e3fc"
   integrity sha512-wcFzz9cDfbuqe0FZzfi2or1sgyIrsDwmPwfZC4hiNidPdPINjeUwNfv5kldczoEAcjl9Y1L3SM7Uz2PUEQzxQw==
 
-sparql-benchmark-runner@^5.3.0, sparql-benchmark-runner@^5.5.0:
-  version "5.5.0"
-  resolved "https://registry.yarnpkg.com/sparql-benchmark-runner/-/sparql-benchmark-runner-5.5.0.tgz#59a429232abb0c45cc98f5dd9596587716a0b464"
-  integrity sha512-xZ3oNrB3TPNkG2bY9SHfeVXnYlN5sUP18G0yjG7hcBUjx2POc+P4Gk6PMyjkkKCIeGiyIPWNbmFGl9h+pxbxmQ==
+sparql-benchmark-runner@^5.3.0, sparql-benchmark-runner@^5.5.0, sparql-benchmark-runner@^5.6.0:
+  version "5.6.0"
+  resolved "https://registry.yarnpkg.com/sparql-benchmark-runner/-/sparql-benchmark-runner-5.6.0.tgz#652807edeef8b2441087b9c0ed534f99dbf138b4"
+  integrity sha512-eDy2xG4LoNnKDtRlAP4RqaXWYImI/ClJPmbfpf5AKAZ6j3q/cFS0+UMI0fqvNJOlPcfq0YTldVbT/Pyo0F99Vw==
   dependencies:
     fetch-sparql-endpoint "^5.1.0"
     rdf-string "^1.0.0"
