@@ -43,8 +43,58 @@ describe('HookCli', () => {
   });
 
   describe('prepare', () => {
-    it('does nothing', async() => {
+    it('does nothing without a prepare command', async() => {
       await hook.prepare(context, false);
+
+      expect(execSpy).not.toHaveBeenCalled();
+    });
+
+    it('runs the prepare command and logs its output', async() => {
+      const script = 'console.log("out 1"); console.error("err 1"); console.log("out 2")';
+      hook = new HookCli([ 'echo', '"HI"' ], undefined, undefined, [ process.execPath, '-e', script ]);
+      await hook.prepare(context, false);
+
+      expect(execSpy).toHaveBeenCalledWith(process.execPath, [ '-e', script ]);
+      expect(logger.info).toHaveBeenCalledWith(
+        `Running the prepare command of a CLI hook: ${process.execPath} -e ${script}`,
+      );
+      expect(logger.verbose).toHaveBeenCalledWith('out 1');
+      expect(logger.verbose).toHaveBeenCalledWith('out 2');
+      expect(logger.verbose).toHaveBeenCalledWith('err 1');
+    });
+
+    it('rejects if the prepare command exits with a non-zero code, with the last lines of stderr', async() => {
+      const script = 'for (let i = 0; i < 25; i++) console.error("err " + i); process.exit(3)';
+      hook = new HookCli([ 'echo', '"HI"' ], undefined, undefined, [ process.execPath, '-e', script ]);
+      const lines = Array.from({ length: 20 }, (_, i) => `err ${i + 5}`).join('\n');
+
+      await expect(hook.prepare(context, false)).rejects.toThrow(new Error(
+        `The prepare command of a CLI hook (${process.execPath} -e ${script}) exited with code 3:\n${lines}`,
+      ));
+    });
+
+    it('rejects if the prepare command exits with a non-zero code without stderr', async() => {
+      const script = 'process.exit(1)';
+      hook = new HookCli([ 'echo', '"HI"' ], undefined, undefined, [ process.execPath, '-e', script ]);
+
+      await expect(hook.prepare(context, false)).rejects.toThrow(new Error(
+        `The prepare command of a CLI hook (${process.execPath} -e ${script}) exited with code 1`,
+      ));
+    });
+
+    it('rejects if the prepare command is stopped by a signal', async() => {
+      const script = 'process.kill(process.pid, "SIGTERM")';
+      hook = new HookCli([ 'echo', '"HI"' ], undefined, undefined, [ process.execPath, '-e', script ]);
+
+      await expect(hook.prepare(context, false)).rejects.toThrow(new Error(
+        `The prepare command of a CLI hook (${process.execPath} -e ${script}) exited with signal SIGTERM`,
+      ));
+    });
+
+    it('rejects if the prepare command can not be started', async() => {
+      hook = new HookCli([ 'echo', '"HI"' ], undefined, undefined, [ 'jbr-command-that-does-not-exist' ]);
+
+      await expect(hook.prepare(context, false)).rejects.toThrow('ENOENT');
     });
   });
 
