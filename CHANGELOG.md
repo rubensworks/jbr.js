@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v6.8.0"></a>
+## [v6.8.0](https://github.com/rubensworks/jbr.js/compare/v6.7.1...v6.8.0) - 2026-12-09
+
+### Added
+* [Pass a counters URL to the query runner in LargeRDFBench (#115)](https://github.com/rubensworks/jbr.js/commit/e78ac535113e0549ad2aebfb7516eb9f860e0e01)
+
 <a name="v6.7.1"></a>
 ## [v6.7.1](https://github.com/rubensworks/jbr.js/compare/v6.7.0...v6.7.1) - 2026-11-21
 
