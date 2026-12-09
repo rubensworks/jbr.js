@@ -144,8 +144,7 @@ export class ExperimentLargeRdfBench implements Experiment {
    * @param queryRunnerEndpointAvailabilityCheckTimeout - The timeout of the availability check in milliseconds.
    * @param queryRunnerUrlParams - URL parameters to pass to the SPARQL endpoint. @range {json}
    * @param queryTimeoutFallback - A timeout in milliseconds for a single query, as fallback for the endpoint's timeout.
-   * @param queryRunnerCountersUrl - A URL of JSON counters, such as the bytes that a proxy between the federation
-   *                                 engine and the sources passed on, to read before and after each query.
+   * @param queryRunnerCountersUrl - A URL of JSON counters to read before and after each query.
    */
   public constructor(
     zenodoRecord: string,
