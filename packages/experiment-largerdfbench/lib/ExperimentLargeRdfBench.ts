@@ -220,16 +220,25 @@ export class ExperimentLargeRdfBench implements Experiment {
   }
 
   public async prepare(context: ITaskContext, forceOverwriteGenerated: boolean): Promise<void> {
-    const paths = ExperimentLargeRdfBench.getPaths(context.experimentPaths.generated);
+    // Ensure logs directory exists
+    await fs.ensureDir(Path.join(context.experimentPaths.output, 'logs'));
 
-    // Prepare hooks
+    await this.prepareGenerated(context, forceOverwriteGenerated);
+
+    // Prepare hooks after the datasets, as the hooks of the sources may load them
     await this.hookSparqlEndpoint.prepare(context, forceOverwriteGenerated);
     for (const hook of this.hookSparqlEndpointSources) {
       await hook.prepare(context, forceOverwriteGenerated);
     }
+  }
 
-    // Ensure logs directory exists
-    await fs.ensureDir(Path.join(context.experimentPaths.output, 'logs'));
+  /**
+   * Download the datasets, queries, and results, and generate the sample if needed.
+   * @param context The task context.
+   * @param forceOverwriteGenerated If existing generated files should be overwritten.
+   */
+  protected async prepareGenerated(context: ITaskContext, forceOverwriteGenerated: boolean): Promise<void> {
+    const paths = ExperimentLargeRdfBench.getPaths(context.experimentPaths.generated);
 
     // The generated files may have been obtained elsewhere, such as a pre-built sample.
     context.logger.info(`Preparing LargeRDFBench ${this.sample ? 'sample' : 'datasets'}, queries, and results`);
