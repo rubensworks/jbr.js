@@ -1,4 +1,4 @@
-FROM comunica/query-sparql:v5.5.0
+FROM comunica/query-sparql:v5.6.0
 
 ARG CONFIG_CLIENT
 ARG QUERY_TIMEOUT
