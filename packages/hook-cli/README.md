@@ -41,7 +41,11 @@ When installing this hook, your configuration file (`jbr-experiment.json`) will 
       "3001"
     ],
     "statsFilePath": "stats.csv",
-    "logName": "endpoint"
+    "logName": "endpoint",
+    "prepareEntrypoint": [
+      "bash",
+      "load-dataset.sh"
+    ]
   }
 ...
 ```
@@ -51,6 +55,7 @@ When installing this hook, your configuration file (`jbr-experiment.json`) will 
 * `entrypoint`: Array of command parts to execute when starting the experiment. Except on Windows, the command runs in its own process group, so that stopping the experiment also stops processes it spawned (for example when started via `npx`).
 * `statsFilePath`: Optional path to a CSV file in which the stats of the process will be written. CPU and memory usage are summed over the process and all its descendants.
 * `logName`: Optional name to include in the names of the log files, such as `output/logs/cli-endpoint-stdout.txt`, so that multiple CLI hooks in an experiment write to separate log files. Without it, the logs are written to `output/logs/cli-stdout.txt` and `output/logs/cli-stderr.txt`.
+* `prepareEntrypoint`: Optional array of command parts to execute when preparing the experiment (`jbr prepare`), such as building an image or loading a dataset, which is awaited. Its output is logged at the verbose level (`jbr prepare -v`), and preparing fails if it exits with a non-zero code, with the last lines of its stderr in the error. The command runs for each combination of an experiment, so it should skip work that was already done.
 
 ## License
 
