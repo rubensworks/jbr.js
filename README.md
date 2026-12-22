@@ -50,6 +50,7 @@ The following experiment types are available in this repository:
 * [`@jbr-experiment/solid-session-bench`](https://github.com/rubensworks/jbr.js/tree/master/packages/experiment-solid-session-bench): SolidSessionBench social network benchmark.
 * [`@jbr-experiment/solidbench`](https://github.com/rubensworks/jbr.js/tree/master/packages/experiment-solidbench): SolidBench, LDBC SNB decentralized over Solid pods.
 * [`@jbr-experiment/sparql-custom`](https://github.com/rubensworks/jbr.js/tree/master/packages/experiment-sparql-custom): Custom defined set of SPARQL queries.
+* [`@jbr-experiment/sparqloscope`](https://github.com/rubensworks/jbr.js/tree/master/packages/experiment-sparqloscope): Sparqloscope, queries that each evaluate a single SPARQL feature over any dataset, or a sample of it.
 * [`@jbr-experiment/watdiv`](https://github.com/rubensworks/jbr.js/tree/master/packages/experiment-watdiv): Waterloo SPARQL Diversity Test Suite (WatDiv).
 
 ## Adding a new experiment or hook handler
