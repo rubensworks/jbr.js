@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v6.9.0"></a>
+## [v6.9.0](https://github.com/rubensworks/jbr.js/compare/v6.8.0...v6.9.0) - 2026-12-23
+
+### Added
+* [Add Sparqloscope experiment handler (#117)](https://github.com/rubensworks/jbr.js/commit/077ddaca823e69b853113fc8a67f3c1012281b06)
+
+### Changed
+* [Update comunica/query-sparql Docker tag to v5.6.0](https://github.com/rubensworks/jbr.js/commit/fbdddb7d647eedbfedcc1ae45ea40447af7c11dd)
+
 <a name="v6.8.0"></a>
 ## [v6.8.0](https://github.com/rubensworks/jbr.js/compare/v6.7.1...v6.8.0) - 2026-12-09
 
