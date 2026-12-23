@@ -1,0 +1,210 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@jbr-experiment/sparqloscope | jbr</title><meta name="description" content="Documentation for jbr"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">jbr</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">@jbr-experiment/sparqloscope</a></li></ul>
+<h1>Module @jbr-experiment/sparqloscope</h1></div>
+<section class="tsd-panel tsd-typography"><h1 id="jbr-experiment-sparqloscope" class="tsd-anchor-link">JBR Experiment - Sparqloscope<a href="#jbr-experiment-sparqloscope" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><a href="https://github.com/rubensworks/jbr.js/actions?query=workflow%3ACI"><img src="https://github.com/rubensworks/jbr.js/workflows/CI/badge.svg" alt="Build status"></a>
+<a href="https://coveralls.io/github/rubensworks/jbr.js?branch=master"><img src="https://coveralls.io/repos/github/rubensworks/jbr.js/badge.svg?branch=master" alt="Coverage Status"></a>
+<a href="https://www.npmjs.com/package/@jbr-experiment/sparqloscope"><img src="https://badge.fury.io/js/%40jbr-experiment%2Fsparqloscope.svg" alt="npm version"></a></p>
+<p>A <a href="https://github.com/rubensworks/jbr.js/tree/master/packages/jbr">jbr</a> experiment type for <a href="https://github.com/ad-freiburg/sparqloscope">Sparqloscope</a>,
+a benchmark of about 100 queries that each evaluate a single SPARQL feature, such as joins, <code>OPTIONAL</code>, <code>MINUS</code>, <code>EXISTS</code>, <code>UNION</code>, aggregates, property paths, and functions.</p>
+<p>Sparqloscope generates its queries for any given dataset, by selecting predicates and values based on the characteristics of that dataset.
+By default, this experiment uses the <a href="https://doi.org/10.4230/dblp.rdf.ntriples.2025-04-01">DBLP snapshot of April 2025</a> that is also used in the Sparqloscope paper.
+Optionally, it can sample the dataset, which makes it small enough for CI or for engines that do not scale to hundreds of millions of triples.</p>
+<h2 id="requirements" class="tsd-anchor-link">Requirements<a href="#requirements" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="https://nodejs.org/en/">Node.js</a> <em>(18 or higher)</em></li>
+<li><a href="https://www.docker.com/">Docker</a> <em>(required for generating the queries using <a href="https://github.com/ad-freiburg/qlever">QLever</a>)</em></li>
+<li><a href="https://github.com/rubensworks/jbr.js/tree/master/packages/jbr">jbr</a> <em>(required for initializing, preparing, and running experiments on the command line)</em></li>
+</ul>
+<h2 id="quick-start" class="tsd-anchor-link">Quick start<a href="#quick-start" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="1-install-jbr" class="tsd-anchor-link">1. Install jbr<a href="#1-install-jbr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><a href="https://github.com/rubensworks/jbr.js/tree/master/packages/jbr">jbr</a> is a command line tool that enables experiments to be initialized, prepared, and started.
+It can be installed from the npm registry:</p>
+<pre><code class="bash"><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-3">-g</span><span class="hl-1"> </span><span class="hl-2">jbr</span>
+</code><button type="button">Copy</button></pre>
+
+<p>or</p>
+<pre><code class="bash"><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">yarn</span><span class="hl-1"> </span><span class="hl-2">global</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-2">jbr</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="2-initialize-a-new-experiment" class="tsd-anchor-link">2. Initialize a new experiment<a href="#2-initialize-a-new-experiment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Using the <code>jbr</code> CLI tool, initialize a new experiment:</p>
+<pre><code class="bash"><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">jbr</span><span class="hl-1"> </span><span class="hl-2">init</span><span class="hl-1"> </span><span class="hl-2">sparqloscope</span><span class="hl-1"> </span><span class="hl-2">my-experiment</span><br/><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">cd</span><span class="hl-1"> </span><span class="hl-2">my-experiment</span>
+</code><button type="button">Copy</button></pre>
+
+<p>This will create a new <code>my-experiment</code> directory with default configs for this experiment type.</p>
+<h3 id="3-configure-the-required-hooks" class="tsd-anchor-link">3. Configure the required hooks<a href="#3-configure-the-required-hooks" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>This experiment type requires you to configure a certain SPARQL endpoint to send queries to for the <code>hookSparqlEndpoint</code>.
+A value for this hook can be set as follows, such as <a href="https://github.com/rubensworks/jbr.js/tree/master/packages/hook-sparql-endpoint-comunica"><code>sparql-endpoint-comunica</code></a>:</p>
+<pre><code class="bash"><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">jbr</span><span class="hl-1"> </span><span class="hl-2">set-hook</span><span class="hl-1"> </span><span class="hl-2">hookSparqlEndpoint</span><span class="hl-1"> </span><span class="hl-2">sparql-endpoint-comunica</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The endpoint must serve the prepared dataset in <code>generated/dataset.nt</code>.</p>
+<h3 id="4-prepare-the-experiment" class="tsd-anchor-link">4. Prepare the experiment<a href="#4-prepare-the-experiment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>In order to run all preprocessing steps, such as creating all required datasets, invoke the prepare step:</p>
+<pre><code class="bash"><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">jbr</span><span class="hl-1"> </span><span class="hl-2">prepare</span>
+</code><button type="button">Copy</button></pre>
+
+<p>This performs the following steps, where each step is skipped if its output already exists (unless <code>jbr prepare -f</code> is used):</p>
+<ol>
+<li>Download <code>dataset</code> if it is a URL, and write it to <code>generated/dataset.nt</code>, after sampling it if <code>sampleRate</code> is lower than 1.</li>
+<li>Generate the queries for <code>generated/dataset.nt</code> into <code>generated/queries/</code>, by loading it into QLever, and running the Sparqloscope generator over it.</li>
+</ol>
+<p>All prepared files will be contained in the <code>generated/</code> directory:</p>
+<pre><code class="text">generated/
+  dataset.nt
+  queries/
+    date-day.sparql
+    ...
+    union-no-constraint.sparql
+  source-dblp-2025-04-01.nt.gz   # If dataset is a URL, only needed for creating dataset.nt
+  sparqloscope.benchmark.tsv     # The output of the Sparqloscope generator
+</code><button type="button">Copy</button></pre>
+
+<p>Sparqloscope omits queries for features that do not occur in the dataset, such as the <code>date-*</code> queries if there are no dates.
+The omitted queries are listed in <code>output/logs/sparqloscope-generation.txt</code>.</p>
+<p><strong>The default dataset requires a download of 4.3 GiB. Without sampling, <code>dataset.nt</code> is 61 GB, and generating the queries requires additional disk space for a temporary QLever index.</strong></p>
+<h3 id="5-run-the-experiment" class="tsd-anchor-link">5. Run the experiment<a href="#5-run-the-experiment" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Once the experiment has been fully configured and prepared, you can run it:</p>
+<pre><code class="bash"><span class="hl-0">$</span><span class="hl-1"> </span><span class="hl-2">jbr</span><span class="hl-1"> </span><span class="hl-2">run</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Once the run step completes, results will be present in the <code>output/</code> directory.</p>
+<p>Some queries can be very expensive for certain engines.
+These can be skipped by only running queries that match a regular expression, such as <code>jbr run -f '^(?!exists-join-)'</code>.</p>
+<h2 id="sampling" class="tsd-anchor-link">Sampling<a href="#sampling" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>With a <code>sampleRate</code> lower than 1, only a part of the dataset is used:</p>
+<ol>
+<li>Each IRI subject is sampled with a probability of <code>sampleRate</code>, based on a hash of <code>sampleSeed</code> and the subject.</li>
+<li>All subjects that sampled subjects refer to are added, and all subjects that those refer to, for a total of <code>sampleHops</code> hops.
+Without this, most joins would become empty.</li>
+<li>All triples of all these subjects are kept.</li>
+</ol>
+<p>The size of the sample is therefore larger than <code>sampleRate</code>, and depends on how strongly the dataset is connected.
+The queries are generated for the sample, so they can use other predicates than those that would be generated for the full dataset.</p>
+<p>For the default dataset, <code>sampleHops</code>, and <code>sampleSeed</code>, this results in the following samples:</p>
+<table>
+<thead>
+<tr>
+<th><code>sampleRate</code></th>
+<th style="text-align:right">Triples</th>
+<th style="text-align:right">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td style="text-align:right">515 480 441</td>
+<td style="text-align:right">61 GB</td>
+</tr>
+<tr>
+<td><code>0.0007</code></td>
+<td style="text-align:right">876 344</td>
+<td style="text-align:right">110 MB</td>
+</tr>
+<tr>
+<td><code>0.0004</code></td>
+<td style="text-align:right">525 701</td>
+<td style="text-align:right">66 MB</td>
+</tr>
+<tr>
+<td><code>0.00025</code></td>
+<td style="text-align:right">334 013</td>
+<td style="text-align:right">42 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Generating a sample of this dataset takes about 15 minutes, after its download.
+The generator selects its queries by relative predicate sizes, but uses fixed <code>LIMIT</code>s for the <code>result-size-*</code> queries, so several of these can produce the same results over small samples.</p>
+<p>The same parameters always produce the same sample.
+The dataset is streamed, so memory usage only depends on the number of subjects in the sample.</p>
+<h2 id="output" class="tsd-anchor-link">Output<a href="#output" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The following output is generated after an experiment has run.</p>
+<p><code>output/query-times.csv</code> (one line per query, aggregated over the replication rounds):</p>
+<pre><code class="csv">name;id;error;errorDescription;failures;hash;httpRequests;httpRequestsMax;httpRequestsMin;httpRequestsStd;replication;results;resultsMax;resultsMin;time;timeMax;timeMin;times;timestamps;timestampsMax;timestampsMin;timestampsStd;timeStd;timestampsAll
+date-day;0;false;;0;99914b932bd37a50b983c5e7c90ae93b;0;0;0;0;2;1;1;1;21;21;21;21 21;21;21;21;0;0;"[[21],[21]]"
+date-month;0;false;;0;99914b932bd37a50b983c5e7c90ae93b;0;0;0;0;2;1;1;1;33;43;23;43 23;32.5;43;22;10.5;10;"[[43],[22]]"
+</code><button type="button">Copy</button></pre>
+
+<p>Next to this, <code>output/query-results-raw.json</code> contains the raw query results,
+and <code>output/logs/</code> contains the log of the query generation and <code>load-time.csv</code>, the time in milliseconds to start the endpoint.</p>
+<h2 id="configuration" class="tsd-anchor-link">Configuration<a href="#configuration" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The default generated configuration file (<code>jbr-experiment.json</code>) for this experiment looks as follows:</p>
+<pre><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;@context&quot;</span><span class="hl-1">: [</span><br/><span class="hl-1">    </span><span class="hl-2">&quot;https://linkedsoftwaredependencies.org/bundles/npm/jbr/^6.0.0/components/context.jsonld&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-2">&quot;https://linkedsoftwaredependencies.org/bundles/npm/@jbr-experiment/sparqloscope/^6.0.0/components/context.jsonld&quot;</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;@id&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;urn:jbr:my-experiment&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;@type&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;ExperimentSparqloscope&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;dataset&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;https://drops.dagstuhl.de/storage/artifacts/dblp/rdf/2025/dblp-2025-04-01.nt.gz&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;sampleRate&quot;</span><span class="hl-1">: </span><span class="hl-5">1</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;sampleHops&quot;</span><span class="hl-1">: </span><span class="hl-5">2</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;sampleSeed&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;sparqloscope-sample-v1&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;generatorMemory&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;10G&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;endpointUrl&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;http://localhost:3001/sparql&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;endpointUrlExternal&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;http://localhost:3001/sparql&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;queryRunnerReplication&quot;</span><span class="hl-1">: </span><span class="hl-5">3</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;queryRunnerWarmupRounds&quot;</span><span class="hl-1">: </span><span class="hl-5">1</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;queryRunnerRequestDelay&quot;</span><span class="hl-1">: </span><span class="hl-5">0</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;queryRunnerEndpointAvailabilityCheckTimeout&quot;</span><span class="hl-1">: </span><span class="hl-5">1000</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;queryRunnerUrlParams&quot;</span><span class="hl-1">: {},</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;queryRunnerRecordTimestamps&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;first&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;hookSparqlEndpoint&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;@id&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;urn:jbr:my-experiment:hookSparqlEndpoint&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;@type&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;HookNonConfigured&quot;</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Any config changes require re-running the prepare step.</p>
+<h3 id="configuration-fields" class="tsd-anchor-link">Configuration fields<a href="#configuration-fields" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li><code>dataset</code>: The URL of an N-Triples file, or a path relative to the experiment directory. The file must be gzip-compressed if its name ends with <code>.gz</code>, and terms must be separated by a single space.</li>
+<li><code>sampleRate</code>: The fraction of IRI subjects to sample. The full dataset is used for <code>1</code>.</li>
+<li><code>sampleHops</code>: The number of hops from sampled subjects over which other subjects are included in the sample.</li>
+<li><code>sampleSeed</code>: Seed for sampling subjects.</li>
+<li><code>generatorMemory</code>: The memory limit of the QLever server that is used to generate the queries. The default is sufficient for samples, larger datasets can require more.</li>
+<li><code>endpointUrl</code>: URL through which the SPARQL endpoint of the <code>hookSparqlEndpoint</code> hook will be exposed.</li>
+<li><code>endpointUrlExternal</code>: URL through which the SPARQL endpoint of the <code>hookSparqlEndpoint</code> hook will be exposed. This will be used for waiting until the endpoint is available.</li>
+<li><code>queryRunnerReplication</code>: Number of replication runs for <a href="https://github.com/comunica/sparql-benchmark-runner.js"><code>sparql-benchmark-runner</code></a>.</li>
+<li><code>queryRunnerWarmupRounds</code>: Number of warmup runs for <a href="https://github.com/comunica/sparql-benchmark-runner.js"><code>sparql-benchmark-runner</code></a>.</li>
+<li><code>queryRunnerRequestDelay</code>: Delay between requests in milliseconds for <a href="https://github.com/comunica/sparql-benchmark-runner.js"><code>sparql-benchmark-runner</code></a>.</li>
+<li><code>queryRunnerEndpointAvailabilityCheckTimeout</code>: Timeout in milliseconds for checking if the SPARQL endpoint is available.</li>
+<li><code>queryRunnerUrlParams</code>: A JSON record of string mappings containing URL parameters that will be passed to the SPARQL endpoint.</li>
+<li><code>queryTimeoutFallback</code>: An optional timeout value for a single query in milliseconds, to be used as fallback in case the SPARQL endpoint hook's timeout fails. This should always be higher than the timeout value configured in the SPARQL endpoint hook.</li>
+<li><code>queryRunnerRecordTimestamps</code>: If result arrival times must be recorded. Can be <code>none</code>, <code>first</code> (default for new experiments), or <code>all</code>. As the <code>result-size-*</code> queries can produce millions of results, <code>all</code> can produce very large output files.</li>
+</ul>
+<h2 id="license" class="tsd-anchor-link">License<a href="#license" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>jbr.js is written by <a href="http://www.rubensworks.net/">Ruben Taelman</a>.</p>
+<p>This code is copyrighted by <a href="http://idlab.ugent.be/">Ghent University – imec</a>
+and released under the <a href="http://opensource.org/licenses/MIT">MIT license</a>.</p>
+<p>Sparqloscope is developed by the <a href="https://ad.informatik.uni-freiburg.de/">Chair of Algorithms and Data Structures of the University of Freiburg</a>, and is released under the <a href="https://github.com/ad-freiburg/sparqloscope/blob/main/LICENSE">Apache 2.0 license</a>.</p>
+</section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Classes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="classes">Classes<a href="#classes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary><dl class="tsd-member-summaries"><dt class="tsd-member-summary" id="experimenthandlersparqloscope"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><a href="../classes/_jbr-experiment_sparqloscope.ExperimentHandlerSparqloscope.html">ExperimentHandlerSparqloscope</a><a href="#experimenthandlersparqloscope" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd><dt class="tsd-member-summary" id="experimentsparqloscope"><span class="tsd-member-summary-name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><a href="../classes/_jbr-experiment_sparqloscope.ExperimentSparqloscope.html">ExperimentSparqloscope</a><a href="#experimentsparqloscope" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></span></dt><dd class="tsd-member-summary"></dd></dl></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#jbr-experiment-sparqloscope"><span>JBR <wbr/>Experiment -<wbr/> <wbr/>Sparqloscope</span></a>
+<ul>
+<li><a href="#requirements"><span>Requirements</span></a></li>
+<li><a href="#quick-start"><span>Quick start</span></a></li>
+<li>
+<ul>
+<li><a href="#1-install-jbr"><span>1. <wbr/>Install jbr</span></a></li>
+<li><a href="#2-initialize-a-new-experiment"><span>2. <wbr/>Initialize a new experiment</span></a></li>
+<li><a href="#3-configure-the-required-hooks"><span>3. <wbr/>Configure the required hooks</span></a></li>
+<li><a href="#4-prepare-the-experiment"><span>4. <wbr/>Prepare the experiment</span></a></li>
+<li><a href="#5-run-the-experiment"><span>5. <wbr/>Run the experiment</span></a></li></ul></li>
+<li><a href="#sampling"><span>Sampling</span></a></li>
+<li><a href="#output"><span>Output</span></a></li>
+<li><a href="#configuration"><span>Configuration</span></a></li>
+<li>
+<ul>
+<li><a href="#configuration-fields"><span>Configuration fields</span></a></li></ul></li>
+<li><a href="#license"><span>License</span></a></li></ul>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Classes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Classes</summary>
+<div><a href="#experimenthandlersparqloscope"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><span>Experiment<wbr/>Handler<wbr/>Sparqloscope</span></a><a href="#experimentsparqloscope"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><span>Experiment<wbr/>Sparqloscope</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../modules.html">jbr</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
