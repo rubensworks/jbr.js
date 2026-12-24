@@ -1,0 +1,449 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>ExperimentFedShop | jbr</title><meta name="description" content="Documentation for jbr"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">jbr</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/_jbr-experiment_fedshop.html">@jbr-experiment/fedshop</a></li>
+<li><a href="" aria-current="page">ExperimentFedShop</a></li></ul>
+<h1>Class ExperimentFedShop</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>An experiment instance for FedShop, a benchmark for SPARQL endpoint federation over e-commerce data,
+where each federation member is a vendor or a rating site.</p>
+</div></section>
+<section class="tsd-panel">
+<h4>Implements</h4>
+<ul class="tsd-hierarchy">
+<li><a href="../interfaces/jbr.Experiment.html" class="tsd-signature-type tsd-kind-interface">Experiment</a></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L28">experiment-fedshop/lib/ExperimentFedShop.ts:28</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">Index</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="constructors">Constructors<a href="#constructors" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#batch" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>batch</span></a>
+<a href="#endpointurl" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>endpoint<wbr/>Url</span></a>
+<a href="#endpointurlexternal" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>endpoint<wbr/>Url<wbr/>External</span></a>
+<a href="#hooksparqlendpoint" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hook<wbr/>Sparql<wbr/>Endpoint</span></a>
+<a href="#hooksparqlendpointsources" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hook<wbr/>Sparql<wbr/>Endpoint<wbr/>Sources</span></a>
+<a href="#httpavailabilitylatch" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>http<wbr/>Availability<wbr/>Latch</span></a>
+<a href="#queries" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>queries</span></a>
+<a href="#queryinstances" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Instances</span></a>
+<a href="#queryrunnercountersurl" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Counters<wbr/>Url</span></a>
+<a href="#queryrunnerendpointavailabilitychecktimeout" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Endpoint<wbr/>Availability<wbr/>Check<wbr/>Timeout</span></a>
+<a href="#queryrunnerreplication" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Replication</span></a>
+<a href="#queryrunnerrequestdelay" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Request<wbr/>Delay</span></a>
+<a href="#queryrunnerurlparams" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Url<wbr/>Params</span></a>
+<a href="#queryrunnerwarmuprounds" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Warmup<wbr/>Rounds</span></a>
+<a href="#querytimeoutfallback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Timeout<wbr/>Fallback</span></a>
+<a href="#sourcestartconcurrency" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>source<wbr/>Start<wbr/>Concurrency</span></a>
+<a href="#sourceurlsexternal" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>source<wbr/>Urls<wbr/>External</span></a>
+<a href="#zenodorecord" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>zenodo<wbr/>Record</span></a>
+<a href="#dataset_archive" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>DATASET_<wbr/>ARCHIVE</span></a>
+<a href="#queries-1" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>QUERIES</span></a>
+<a href="#query_archive" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>QUERY_<wbr/>ARCHIVE</span></a>
+<a href="#query_archive_tail_bytes" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>QUERY_<wbr/>ARCHIVE_<wbr/>TAIL_<wbr/>BYTES</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="methods">Methods<a href="#methods" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#clean" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clean</span></a>
+<a href="#getmanifest" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Manifest</span></a>
+<a href="#isgenerated" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Generated</span></a>
+<a href="#prepare" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare</span></a>
+<a href="#preparedatasets" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare<wbr/>Datasets</span></a>
+<a href="#preparequeries" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare<wbr/>Queries</span></a>
+<a href="#run" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>run</span></a>
+<a href="#getmembers" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Members</span></a>
+<a href="#getpaths" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Paths</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="constructors-1">Constructors<a href="#constructors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorexperimentfedshop"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">ExperimentFedShop</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">zenodoRecord</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">batch</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queries</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryInstances</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">hookSparqlEndpoint</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.Hook.html" class="tsd-signature-type tsd-kind-interface">Hook</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">hookSparqlEndpointSources</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.Hook.html" class="tsd-signature-type tsd-kind-interface">Hook</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">endpointUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">endpointUrlExternal</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">sourceUrlsExternal</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">sourceStartConcurrency</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryRunnerReplication</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryRunnerWarmupRounds</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryRunnerRequestDelay</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryRunnerEndpointAvailabilityCheckTimeout</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryRunnerUrlParams</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryTimeoutFallback</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">queryRunnerCountersUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">ExperimentFedShop</a><a href="#constructorexperimentfedshop" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">zenodoRecord</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>The Zenodo record of FedShop to download from.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">batch</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The batch, from 0 to 9, which determines the federation members: batch b has 10 * (b + 1) vendors
+and as many rating sites.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queries</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>The query templates to include.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryInstances</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The number of instances of each query template to include, from 1 to 10.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">hookSparqlEndpoint</span>: <a href="../interfaces/jbr.Hook.html" class="tsd-signature-type tsd-kind-interface">Hook</a></span>
+<div class="tsd-comment tsd-typography"><p>The SPARQL endpoint of the federation engine that is benchmarked.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">hookSparqlEndpointSources</span>: <a href="../interfaces/jbr.Hook.html" class="tsd-signature-type tsd-kind-interface">Hook</a><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>The SPARQL endpoints of the federation members.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">endpointUrl</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>The URL of the SPARQL endpoint of the federation engine.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">endpointUrlExternal</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>The URL to check if the SPARQL endpoint of the federation engine is available.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">sourceUrlsExternal</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>The URLs to check if each source is available.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">sourceStartConcurrency</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The maximum number of sources that are starting at the same time.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryRunnerReplication</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The number of replication runs.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryRunnerWarmupRounds</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The number of warmup runs.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryRunnerRequestDelay</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The delay between requests in milliseconds.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryRunnerEndpointAvailabilityCheckTimeout</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>The timeout of the availability check in milliseconds.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryRunnerUrlParams</span>: <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>URL parameters to pass to the SPARQL endpoint.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryTimeoutFallback</span>: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>A timeout in milliseconds for a single query, as fallback for the endpoint's timeout.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">queryRunnerCountersUrl</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>A URL of JSON counters to read before and after each query.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">ExperimentFedShop</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-range">
+<h4 class="tsd-anchor-link" id="range">Range<a href="#range" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4></div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L91">experiment-fedshop/lib/ExperimentFedShop.ts:91</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="batch"><code class="tsd-tag">Readonly</code><span>batch</span><a href="#batch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">batch</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L54">experiment-fedshop/lib/ExperimentFedShop.ts:54</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="endpointurl"><code class="tsd-tag">Readonly</code><span>endpoint<wbr/>Url</span><a href="#endpointurl" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">endpointUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L59">experiment-fedshop/lib/ExperimentFedShop.ts:59</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="endpointurlexternal"><code class="tsd-tag">Readonly</code><span>endpoint<wbr/>Url<wbr/>External</span><a href="#endpointurlexternal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">endpointUrlExternal</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L60">experiment-fedshop/lib/ExperimentFedShop.ts:60</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hooksparqlendpoint"><code class="tsd-tag">Readonly</code><span>hook<wbr/>Sparql<wbr/>Endpoint</span><a href="#hooksparqlendpoint" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">hookSparqlEndpoint</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.Hook.html" class="tsd-signature-type tsd-kind-interface">Hook</a></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L57">experiment-fedshop/lib/ExperimentFedShop.ts:57</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hooksparqlendpointsources"><code class="tsd-tag">Readonly</code><span>hook<wbr/>Sparql<wbr/>Endpoint<wbr/>Sources</span><a href="#hooksparqlendpointsources" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">hookSparqlEndpointSources</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.Hook.html" class="tsd-signature-type tsd-kind-interface">Hook</a><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L58">experiment-fedshop/lib/ExperimentFedShop.ts:58</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="httpavailabilitylatch"><code class="tsd-tag">Readonly</code><span>http<wbr/>Availability<wbr/>Latch</span><a href="#httpavailabilitylatch" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">httpAvailabilityLatch</span><span class="tsd-signature-symbol">:</span> <a href="jbr.HttpAvailabilityLatch.html" class="tsd-signature-type tsd-kind-class">HttpAvailabilityLatch</a><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L52">experiment-fedshop/lib/ExperimentFedShop.ts:52</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queries"><code class="tsd-tag">Readonly</code><span>queries</span><a href="#queries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queries</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L55">experiment-fedshop/lib/ExperimentFedShop.ts:55</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryinstances"><code class="tsd-tag">Readonly</code><span>query<wbr/>Instances</span><a href="#queryinstances" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryInstances</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L56">experiment-fedshop/lib/ExperimentFedShop.ts:56</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryrunnercountersurl"><code class="tsd-tag">Readonly</code><span>query<wbr/>Runner<wbr/>Counters<wbr/>Url</span><a href="#queryrunnercountersurl" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryRunnerCountersUrl</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L69">experiment-fedshop/lib/ExperimentFedShop.ts:69</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryrunnerendpointavailabilitychecktimeout"><code class="tsd-tag">Readonly</code><span>query<wbr/>Runner<wbr/>Endpoint<wbr/>Availability<wbr/>Check<wbr/>Timeout</span><a href="#queryrunnerendpointavailabilitychecktimeout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryRunnerEndpointAvailabilityCheckTimeout</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L66">experiment-fedshop/lib/ExperimentFedShop.ts:66</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryrunnerreplication"><code class="tsd-tag">Readonly</code><span>query<wbr/>Runner<wbr/>Replication</span><a href="#queryrunnerreplication" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryRunnerReplication</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L63">experiment-fedshop/lib/ExperimentFedShop.ts:63</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryrunnerrequestdelay"><code class="tsd-tag">Readonly</code><span>query<wbr/>Runner<wbr/>Request<wbr/>Delay</span><a href="#queryrunnerrequestdelay" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryRunnerRequestDelay</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L65">experiment-fedshop/lib/ExperimentFedShop.ts:65</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryrunnerurlparams"><code class="tsd-tag">Readonly</code><span>query<wbr/>Runner<wbr/>Url<wbr/>Params</span><a href="#queryrunnerurlparams" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryRunnerUrlParams</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L67">experiment-fedshop/lib/ExperimentFedShop.ts:67</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queryrunnerwarmuprounds"><code class="tsd-tag">Readonly</code><span>query<wbr/>Runner<wbr/>Warmup<wbr/>Rounds</span><a href="#queryrunnerwarmuprounds" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryRunnerWarmupRounds</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L64">experiment-fedshop/lib/ExperimentFedShop.ts:64</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="querytimeoutfallback"><code class="tsd-tag">Readonly</code><span>query<wbr/>Timeout<wbr/>Fallback</span><a href="#querytimeoutfallback" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">queryTimeoutFallback</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L68">experiment-fedshop/lib/ExperimentFedShop.ts:68</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="sourcestartconcurrency"><code class="tsd-tag">Readonly</code><span>source<wbr/>Start<wbr/>Concurrency</span><a href="#sourcestartconcurrency" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sourceStartConcurrency</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L62">experiment-fedshop/lib/ExperimentFedShop.ts:62</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="sourceurlsexternal"><code class="tsd-tag">Readonly</code><span>source<wbr/>Urls<wbr/>External</span><a href="#sourceurlsexternal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sourceUrlsExternal</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L61">experiment-fedshop/lib/ExperimentFedShop.ts:61</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="zenodorecord"><code class="tsd-tag">Readonly</code><span>zenodo<wbr/>Record</span><a href="#zenodorecord" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">zenodoRecord</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L53">experiment-fedshop/lib/ExperimentFedShop.ts:53</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="dataset_archive"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>DATASET_<wbr/>ARCHIVE</span><a href="#dataset_archive" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">DATASET_ARCHIVE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;fedshop_dataset.zip&quot;</span><span class="tsd-signature-symbol"> = &#39;fedshop_dataset.zip&#39;</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L44">experiment-fedshop/lib/ExperimentFedShop.ts:44</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="queries-1"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>QUERIES</span><a href="#queries-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">QUERIES</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L29">experiment-fedshop/lib/ExperimentFedShop.ts:29</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="query_archive"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>QUERY_<wbr/>ARCHIVE</span><a href="#query_archive" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">QUERY_ARCHIVE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;gen-model.zip&quot;</span><span class="tsd-signature-symbol"> = &#39;gen-model.zip&#39;</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L45">experiment-fedshop/lib/ExperimentFedShop.ts:45</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="query_archive_tail_bytes"><code class="tsd-tag">Static</code> <code class="tsd-tag">Readonly</code><span>QUERY_<wbr/>ARCHIVE_<wbr/>TAIL_<wbr/>BYTES</span><a href="#query_archive_tail_bytes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">QUERY_ARCHIVE_TAIL_BYTES</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>The query archive is small enough to download entirely in a single request,
+instead of one request per query and expected result.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L50">experiment-fedshop/lib/ExperimentFedShop.ts:50</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="clean"><span>clean</span><a href="#clean" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="clean-1"><span class="tsd-kind-call-signature">clean</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.ITaskContext.html" class="tsd-signature-type tsd-kind-interface">ITaskContext</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">cleanTargets</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.ICleanTargets.html" class="tsd-signature-type tsd-kind-interface">ICleanTargets</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#clean-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Called when an experiment needs to be cleaned up.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">context</span>: <a href="../interfaces/jbr.ITaskContext.html" class="tsd-signature-type tsd-kind-interface">ITaskContext</a></span>
+<div class="tsd-comment tsd-typography"><p>The task context.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">cleanTargets</span>: <a href="../interfaces/jbr.ICleanTargets.html" class="tsd-signature-type tsd-kind-interface">ICleanTargets</a></span>
+<div class="tsd-comment tsd-typography"><p>What parts of the experiment that need cleaning.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/jbr.Experiment.html">Experiment</a>.<a href="../interfaces/jbr.Experiment.html#clean">clean</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L368">experiment-fedshop/lib/ExperimentFedShop.ts:368</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getmanifest"><span>get<wbr/>Manifest</span><a href="#getmanifest" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getmanifest-1"><span class="tsd-kind-call-signature">getManifest</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><a href="#getmanifest-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>The contents of the manifest, which identify the generated files.</p>
+</div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Record</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L157">experiment-fedshop/lib/ExperimentFedShop.ts:157</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="isgenerated"><span>is<wbr/>Generated</span><a href="#isgenerated" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="isgenerated-1"><span class="tsd-kind-call-signature">isGenerated</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">paths</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span><a href="#isgenerated-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Check if the generated files match the parameters of this experiment.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">paths</span>: <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a></span>
+<div class="tsd-comment tsd-typography"><p>The paths of the generated files.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L199">experiment-fedshop/lib/ExperimentFedShop.ts:199</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="prepare"><span>prepare</span><a href="#prepare" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="prepare-1"><span class="tsd-kind-call-signature">prepare</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.ITaskContext.html" class="tsd-signature-type tsd-kind-interface">ITaskContext</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">forceOverwriteGenerated</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#prepare-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Called when data needs to be prepared for an experiment.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">context</span>: <a href="../interfaces/jbr.ITaskContext.html" class="tsd-signature-type tsd-kind-interface">ITaskContext</a></span>
+<div class="tsd-comment tsd-typography"><p>The task context.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">forceOverwriteGenerated</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>If the generated directory should be overridden.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/jbr.Experiment.html">Experiment</a>.<a href="../interfaces/jbr.Experiment.html#prepare">prepare</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L167">experiment-fedshop/lib/ExperimentFedShop.ts:167</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="preparedatasets"><span>prepare<wbr/>Datasets</span><a href="#preparedatasets" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="preparedatasets-1"><span class="tsd-kind-call-signature">prepareDatasets</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/jbr.ITaskContext.html" class="tsd-signature-type tsd-kind-interface">ITaskContext</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">paths</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">forceOverwriteGenerated</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#preparedatasets-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Write the distinct triples of each federation member of the batch to an N-Triples file,
+as the members are named graphs in the archive.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">context</span>: <a href="../interfaces/jbr.ITaskContext.html" class="tsd-signature-type tsd-kind-interface">ITaskContext</a></span>
+<div class="tsd-comment tsd-typography"><p>The task context.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">paths</span>: <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a></span>
+<div class="tsd-comment tsd-typography"><p>The paths of the generated files.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">forceOverwriteGenerated</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>If existing files must be generated again.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L223">experiment-fedshop/lib/ExperimentFedShop.ts:223</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="preparequeries"><span>prepare<wbr/>Queries</span><a href="#preparequeries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="preparequeries-1"><span class="tsd-kind-call-signature">prepareQueries</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">paths</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#preparequeries-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Write the instances of each query template to a single file, separated by blank lines,
+and the expected results of each instance over the batch as CSV.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">paths</span>: <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a></span>
+<div class="tsd-comment tsd-typography"><p>The paths of the generated files.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L255">experiment-fedshop/lib/ExperimentFedShop.ts:255</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="run"><span>run</span><a href="#run" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="run-1"><span class="tsd-kind-call-signature">run</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <a href="../types/jbr.IRunTaskContext.html" class="tsd-signature-type tsd-kind-type-alias">IRunTaskContext</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><a href="#run-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Called when an experiment is executed.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">context</span>: <a href="../types/jbr.IRunTaskContext.html" class="tsd-signature-type tsd-kind-type-alias">IRunTaskContext</a></span>
+<div class="tsd-comment tsd-typography"><p>The task context.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
+<p>Implementation of <a href="../interfaces/jbr.Experiment.html">Experiment</a>.<a href="../interfaces/jbr.Experiment.html#run">run</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L297">experiment-fedshop/lib/ExperimentFedShop.ts:297</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getmembers"><code class="tsd-tag">Static</code><span>get<wbr/>Members</span><a href="#getmembers" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getmembers-1"><span class="tsd-kind-call-signature">getMembers</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">batch</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><a href="#getmembers-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>The federation members of a batch, in the order of FedShop: first the vendors, then the rating sites.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">batch</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>A batch.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L146">experiment-fedshop/lib/ExperimentFedShop.ts:146</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getpaths"><code class="tsd-tag">Static</code><span>get<wbr/>Paths</span><a href="#getpaths" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getpaths-1"><span class="tsd-kind-call-signature">getPaths</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">generated</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a><a href="#getpaths-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>The paths of the generated files.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">generated</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>The generated directory.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="../interfaces/_jbr-experiment_fedshop.IFedShopPaths.html" class="tsd-signature-type tsd-kind-interface">IFedShopPaths</a></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/rubensworks/jbr.js/blob/5e56a457a847f69795ed5ffb6858be2b4b029913/packages/experiment-fedshop/lib/ExperimentFedShop.ts#L133">experiment-fedshop/lib/ExperimentFedShop.ts:133</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Constructors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Constructors</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Constructor"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
+<div><a href="#batch"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>batch</span></a><a href="#endpointurl"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>endpoint<wbr/>Url</span></a><a href="#endpointurlexternal"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>endpoint<wbr/>Url<wbr/>External</span></a><a href="#hooksparqlendpoint"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hook<wbr/>Sparql<wbr/>Endpoint</span></a><a href="#hooksparqlendpointsources"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>hook<wbr/>Sparql<wbr/>Endpoint<wbr/>Sources</span></a><a href="#httpavailabilitylatch"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>http<wbr/>Availability<wbr/>Latch</span></a><a href="#queries"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>queries</span></a><a href="#queryinstances"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Instances</span></a><a href="#queryrunnercountersurl"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Counters<wbr/>Url</span></a><a href="#queryrunnerendpointavailabilitychecktimeout"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Endpoint<wbr/>Availability<wbr/>Check<wbr/>Timeout</span></a><a href="#queryrunnerreplication"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Replication</span></a><a href="#queryrunnerrequestdelay"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Request<wbr/>Delay</span></a><a href="#queryrunnerurlparams"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Url<wbr/>Params</span></a><a href="#queryrunnerwarmuprounds"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Runner<wbr/>Warmup<wbr/>Rounds</span></a><a href="#querytimeoutfallback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>query<wbr/>Timeout<wbr/>Fallback</span></a><a href="#sourcestartconcurrency"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>source<wbr/>Start<wbr/>Concurrency</span></a><a href="#sourceurlsexternal"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>source<wbr/>Urls<wbr/>External</span></a><a href="#zenodorecord"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>zenodo<wbr/>Record</span></a><a href="#dataset_archive"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>DATASET_<wbr/>ARCHIVE</span></a><a href="#queries-1"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>QUERIES</span></a><a href="#query_archive"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>QUERY_<wbr/>ARCHIVE</span></a><a href="#query_archive_tail_bytes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>QUERY_<wbr/>ARCHIVE_<wbr/>TAIL_<wbr/>BYTES</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
+<div><a href="#clean"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clean</span></a><a href="#getmanifest"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Manifest</span></a><a href="#isgenerated"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Generated</span></a><a href="#prepare"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare</span></a><a href="#preparedatasets"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare<wbr/>Datasets</span></a><a href="#preparequeries"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare<wbr/>Queries</span></a><a href="#run"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>run</span></a><a href="#getmembers"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Members</span></a><a href="#getpaths"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Paths</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../modules.html">jbr</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
