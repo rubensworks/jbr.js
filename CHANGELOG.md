@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v6.10.0"></a>
+## [v6.10.0](https://github.com/rubensworks/jbr.js/compare/v6.9.0...v6.10.0) - 2026-12-24
+
+### Added
+* [Add FedShop experiment handler (#118)](https://github.com/rubensworks/jbr.js/commit/5e56a457a847f69795ed5ffb6858be2b4b029913)
+
 <a name="v6.9.0"></a>
 ## [v6.9.0](https://github.com/rubensworks/jbr.js/compare/v6.8.0...v6.9.0) - 2026-12-23
 
