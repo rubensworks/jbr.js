@@ -12,7 +12,7 @@ import {
   RETRY_DELAYS,
   TAIL_BYTES,
   ZenodoArchive,
-} from '../lib/ZenodoArchive';
+} from '../../lib/util/ZenodoArchive';
 
 async function createZip(): Promise<Buffer> {
   const zip = new yazl.ZipFile();
@@ -52,7 +52,7 @@ describe('ZenodoArchive', () => {
   });
 
   beforeEach(async() => {
-    target = await fs.mkdtemp(Path.join(os.tmpdir(), 'jbr-largerdfbench-zenodo-'));
+    target = await fs.mkdtemp(Path.join(os.tmpdir(), 'jbr-zenodo-'));
     logs = [];
     fetchMock = jest.fn(async(_url: string, init: any) => {
       const [ start, end ] = init.headers.Range.slice('bytes='.length).split('-').map(Number);
@@ -98,6 +98,20 @@ describe('ZenodoArchive', () => {
       headers: { ...HTTP_HEADERS, Range: `bytes=${zip.length - 100}-${zip.length - 1}` },
     });
     expect(fetchMock.mock.calls.length).toBeGreaterThan(2);
+  });
+
+  it('passes file entries with their full path to a handler, which reads the entries it needs', async() => {
+    const contents: Record<string, string> = {};
+    await new ZenodoArchive('123', 'a.zip').readEntries(async(entry, openReadStream) => {
+      contents[entry.fileName] = entry.fileName === 'c.txt' ?
+        '' :
+        Buffer.concat(await (await openReadStream()).toArray()).toString('utf8');
+    });
+    expect(contents).toEqual({
+      'dir/a.hdt': 'HDT contents',
+      'b.sparql': 'SELECT * WHERE { ?s ?p ?o }',
+      'c.txt': '',
+    });
   });
 
   it('fails if the tail is not a partial response', async() => {

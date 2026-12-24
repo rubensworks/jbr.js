@@ -2,17 +2,17 @@ import * as os from 'node:os';
 import * as Path from 'node:path';
 import * as fs from 'fs-extra';
 import type { Hook, ITaskContext, ProcessHandler } from 'jbr';
-import { createExperimentPaths } from 'jbr';
+import { createExperimentPaths, ZenodoArchive } from 'jbr';
 import { QueryLoaderFile, SparqlBenchmarkRunner } from 'sparql-benchmark-runner';
 import { TestLogger } from '../../jbr/test/TestLogger';
 import { DatasetSampler } from '../lib/DatasetSampler';
 import { ExperimentLargeRdfBench } from '../lib/ExperimentLargeRdfBench';
 import { LineageComputer } from '../lib/LineageComputer';
 import { SampleValidator } from '../lib/SampleValidator';
-import { ZenodoArchive } from '../lib/ZenodoArchive';
 
 let zenodoFiles: Record<string, Record<string, string>>;
-jest.mock<any>('../lib/ZenodoArchive', () => ({
+jest.mock<any>('jbr', () => ({
+  ...jest.requireActual('jbr'),
   ZenodoArchive: jest.fn().mockImplementation((_record: string, name: string) => ({
     async extract(filter: (fileName: string) => boolean, target: string, log: (message: string) => void) {
       log(`  Extracting ${name}`);

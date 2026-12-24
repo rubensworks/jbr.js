@@ -69,6 +69,7 @@
     "@types/pidusage": "^2.0.5",
     "@types/semver": "^7.5.1",
     "@types/yargs": "^17.0.0",
+    "@types/yauzl": "^3.4.0",
     "cli-progress": "^3.9.0",
     "componentsjs": "^6.3.0",
     "cross-fetch": "^4.0.0",
@@ -81,9 +82,14 @@
     "semver": "^7.5.4",
     "tar": "^7.0.0",
     "winston": "^3.3.3",
-    "yargs": "^17.0.0"
+    "yargs": "^17.0.0",
+    "yauzl": "^3.4.0"
   },
   "engines": {
     "node": ">=14.0"
+  },
+  "devDependencies": {
+    "@types/yazl": "^3.3.1",
+    "yazl": "^3.3.1"
   }
 }
