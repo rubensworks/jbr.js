@@ -155,31 +155,44 @@ export class ZenodoArchive {
     target: string,
     log: (message: string) => void,
   ): Promise<string[]> {
+    await fs.ensureDir(target);
+    const extracted: string[] = [];
+    await this.readEntries(async(entry, openReadStream) => {
+      const fileName = Path.basename(entry.fileName);
+      if (!filter(fileName)) {
+        return;
+      }
+      extracted.push(fileName);
+      const file = Path.join(target, fileName);
+      if (await fs.pathExists(file) && (await fs.stat(file)).size === entry.uncompressedSize) {
+        log(`  ${fileName} already exists`);
+        return;
+      }
+      log(`  Downloading ${fileName} (${Math.round(entry.compressedSize / 1024 / 1024)} MiB)`);
+      await pipeline(await openReadStream(), fs.createWriteStream(`${file}.part`));
+      await fs.rename(`${file}.part`, file);
+    });
+    return extracted;
+  }
+
+  /**
+   * Pass all file entries of the archive to a handler, one by one, which can read the entries it needs.
+   * Yauzl verifies the CRC-32 of each entry while it is read.
+   * @param handler A function that is called for each file entry, with a function to open a stream of its contents.
+   */
+  public async readEntries(
+    handler: (entry: yauzl.Entry, openReadStream: () => Promise<Readable>) => Promise<void>,
+  ): Promise<void> {
     const zip = await this.open();
     try {
-      await fs.ensureDir(target);
-      const extracted: string[] = [];
       for (const entry of await ZenodoArchive.listEntries(zip)) {
-        const fileName = Path.basename(entry.fileName);
-        if (entry.fileName.endsWith('/') || !filter(fileName)) {
-          continue;
+        if (!entry.fileName.endsWith('/')) {
+          await handler(entry, () => new Promise<Readable>((resolve, reject) => zip.openReadStream(
+            entry,
+            (error, entryStream) => error ? reject(error) : resolve(entryStream),
+          )));
         }
-        extracted.push(fileName);
-        const file = Path.join(target, fileName);
-        if (await fs.pathExists(file) && (await fs.stat(file)).size === entry.uncompressedSize) {
-          log(`  ${fileName} already exists`);
-          continue;
-        }
-        log(`  Downloading ${fileName} (${Math.round(entry.compressedSize / 1024 / 1024)} MiB)`);
-        const stream = await new Promise<Readable>((resolve, reject) => zip.openReadStream(
-          entry,
-          (error, entryStream) => error ? reject(error) : resolve(entryStream),
-        ));
-        // Yauzl verifies the CRC-32 of each entry while it is read.
-        await pipeline(stream, fs.createWriteStream(`${file}.part`));
-        await fs.rename(`${file}.part`, file);
       }
-      return extracted;
     } finally {
       zip.close();
     }

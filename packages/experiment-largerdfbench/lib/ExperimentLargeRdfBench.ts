@@ -1,7 +1,7 @@
 import * as Path from 'node:path';
 import * as fs from 'fs-extra';
-import { HttpAvailabilityLatch, ProcessHandlerComposite, secureProcessHandler } from 'jbr';
-import type { Experiment, Hook, ICleanTargets, ITaskContext, IRunTaskContext, ProcessHandler } from 'jbr';
+import { HttpAvailabilityLatch, ProcessHandlerComposite, startHooks, ZenodoArchive } from 'jbr';
+import type { Experiment, Hook, ICleanTargets, ITaskContext, IRunTaskContext } from 'jbr';
 import { StreamParser } from 'n3';
 import { RdfStore } from 'rdf-stores';
 import type { IResultSerializer } from 'sparql-benchmark-runner';
@@ -15,7 +15,6 @@ import { DatasetSampler } from './DatasetSampler';
 import type { IHdtDocumentLike, ILimitCandidates, IQueryEngineLike, ISparqlJsonResults } from './LineageComputer';
 import { LineageComputer } from './LineageComputer';
 import { SampleValidator } from './SampleValidator';
-import { ZenodoArchive } from './ZenodoArchive';
 
 /**
  * The paths of the generated files.
@@ -501,24 +500,13 @@ export class ExperimentLargeRdfBench implements Experiment {
   public async run(context: IRunTaskContext): Promise<void> {
     await fs.ensureDir(Path.join(context.experimentPaths.output, 'logs'));
     const startTime = performance.now();
-    const closeProcesses: (() => Promise<void>)[] = [];
-    const processHandlers: ProcessHandler[] = [];
 
     // Start the sources one by one, so that they do not load their datasets at the same time.
-    for (const [ i, hook ] of this.hookSparqlEndpointSources.entries()) {
-      const processHandler = await hook.start(context);
-      processHandlers.push(processHandler);
-      closeProcesses.push(secureProcessHandler(processHandler, context));
-      if (this.sourceUrlsExternal[i]) {
-        await this.httpAvailabilityLatch.sleepUntilAvailable(context, this.sourceUrlsExternal[i]);
-      }
-    }
-
-    // Start the federation engine
-    const endpointProcessHandler = await this.hookSparqlEndpoint.start(context);
-    processHandlers.push(endpointProcessHandler);
-    closeProcesses.push(secureProcessHandler(endpointProcessHandler, context));
-    await this.httpAvailabilityLatch.sleepUntilAvailable(context, this.endpointUrlExternal);
+    const sources = await startHooks(context, this.hookSparqlEndpointSources
+      .map((hook, i) => ({ hook, availabilityUrl: this.sourceUrlsExternal[i] })), this.httpAvailabilityLatch);
+    const engine = await startHooks(context, [
+      { hook: this.hookSparqlEndpoint, availabilityUrl: this.endpointUrlExternal },
+    ], this.httpAvailabilityLatch);
     await fs.writeFile(Path.join(context.experimentPaths.output, 'logs', 'load-time.csv'), `time\n${Math.round(performance.now() - startTime)}`, 'utf-8');
 
     // Determine query sets
@@ -531,7 +519,10 @@ export class ExperimentLargeRdfBench implements Experiment {
     }
 
     // Initiate SPARQL benchmark runner
-    const processHandlerComposite = new ProcessHandlerComposite(processHandlers);
+    const processHandlerComposite = new ProcessHandlerComposite([
+      ...sources.processHandlers,
+      ...engine.processHandlers,
+    ]);
     let stopStats: () => void;
     const results = await new SparqlBenchmarkRunner({
       endpoint: this.endpointUrl,
@@ -571,9 +562,8 @@ export class ExperimentLargeRdfBench implements Experiment {
     }
 
     // Close processes safely, the federation engine first
-    for (const closeProcess of closeProcesses.reverse()) {
-      await closeProcess();
-    }
+    await engine.close();
+    await sources.close();
   }
 
   public async clean(context: ITaskContext, cleanTargets: ICleanTargets): Promise<void> {

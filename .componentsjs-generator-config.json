@@ -10,6 +10,7 @@
     "DockerNetworkInspector",
     "DockerImageBuilder",
     "DockerImagePuller",
+    "HttpRandomAccessReader",
     "ITaskContext",
     "ChildProcess",
     "Set"
