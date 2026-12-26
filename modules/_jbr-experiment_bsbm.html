@@ -54,6 +54,7 @@ A value for this hook can be set as follows, such as <a href="https://github.com
   dataset.hdt
   dataset.hdt.index.v1-1
   dataset.nt
+  dataset_update.nt       # If useCase is exploreAndUpdate
   td_data/
 </code><button type="button">Copy</button></pre>
 
@@ -102,7 +103,7 @@ A value for this hook can be set as follows, such as <a href="https://github.com
 <pre><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;@context&quot;</span><span class="hl-1">: [</span><br/><span class="hl-1">    </span><span class="hl-2">&quot;https://linkedsoftwaredependencies.org/bundles/npm/jbr/^5.0.0/components/context.jsonld&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-2">&quot;https://linkedsoftwaredependencies.org/bundles/npm/@jbr-experiment/bsbm/^5.0.0/components/context.jsonld&quot;</span><br/><span class="hl-1">  ],</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;@id&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;urn:jrb:test-bsbm&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;@type&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;ExperimentBsbm&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;productCount&quot;</span><span class="hl-1">: </span><span class="hl-5">1000</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;generateHdt&quot;</span><span class="hl-1">: </span><span class="hl-3">true</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;endpointUrl&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;http://localhost:3001/sparql&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;endpointUrlExternal&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;http://localhost:3001/sparql&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;warmupRuns&quot;</span><span class="hl-1">: </span><span class="hl-5">5</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;runs&quot;</span><span class="hl-1">: </span><span class="hl-5">50</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">&quot;hookSparqlEndpoint&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;@id&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;urn:jrb:test-watdiv:hookSparqlEndpoint&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-4">&quot;@type&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;HookNonConfigured&quot;</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
 </code><button type="button">Copy</button></pre>
 
-<p>Any config changes require re-running the prepare step.</p>
+<p>Any config changes require re-running the prepare step, such as <code>jbr prepare -f</code> after changing <code>productCount</code>, <code>useCase</code> or <code>updateTransactions</code>.</p>
 <p>More background information on these config options can be found in the README of <a href="https://github.com/comunica/watdiv-docker">WatDiv Docker</a>.</p>
 <h3 id="configuration-fields" class="tsd-anchor-link">Configuration fields<a href="#configuration-fields" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul>
@@ -113,7 +114,18 @@ A value for this hook can be set as follows, such as <a href="https://github.com
 <li><code>warmupRuns</code>: Number of warmup runs.</li>
 <li><code>runs</code>: Number of actual query runs.</li>
 <li><code>queryTimeout</code>: An optional timeout for a single query in milliseconds, after which the test driver counts the query as timed out and continues.</li>
+<li><code>useCase</code>: The BSBM use case to run: <code>explore</code> (only read queries) or <code>exploreAndUpdate</code> (the <a href="http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/ExploreAndUpdateUseCase/index.html">Explore and Update use case</a>). Defaults to <code>explore</code>.</li>
+<li><code>endpointUpdateUrl</code>: URL through which the SPARQL endpoint for update queries is exposed from within the Docker container, for the <code>exploreAndUpdate</code> use case. Defaults to <code>endpointUrl</code>.</li>
+<li><code>updateTransactions</code>: The number of products that are moved from <code>dataset.nt</code> into <code>dataset_update.nt</code> for the <code>exploreAndUpdate</code> use case, as each insert adds one of them. Must be below <code>productCount</code>, and at least twice <code>runs</code>, as each query mix run contains two inserts (inserts are not executed in warmup runs). Defaults to twice <code>runs</code>.</li>
 </ul>
+<h3 id="explore-and-update-use-case" class="tsd-anchor-link">Explore and Update use case<a href="#explore-and-update-use-case" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>With <code>useCase</code> set to <code>exploreAndUpdate</code>, the prepare step additionally generates <code>generated/dataset_update.nt</code>,
+which contains the last <code>updateTransactions</code> products, with their offers and reviews, which are therefore not part of <code>generated/dataset.nt</code>.</p>
+<p>The SPARQL endpoint must accept <a href="https://www.w3.org/TR/sparql11-protocol/#update-operation">SPARQL updates</a> through POST requests at <code>endpointUpdateUrl</code>.
+Each query mix run then starts with the update query mix, followed by the explore query mix.
+The update query mix inserts a product of the update dataset (<code>INSERT DATA</code>), deletes a random offer (<code>DELETE WHERE</code>), inserts another product, and deletes two more offers.
+As these updates change the dataset, the SPARQL endpoint should be started from the original dataset for each run of the experiment.</p>
+<p>In <code>output/bsbm.xml</code>, queries 1 and 2 are the update queries, and queries 3 to 14 are the explore queries 1 to 12.</p>
 <h2 id="license" class="tsd-anchor-link">License<a href="#license" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <p>jbr.js is written by <a href="http://www.rubensworks.net/">Ruben Taelman</a>.</p>
 <p>This code is copyrighted by <a href="http://idlab.ugent.be/">Ghent University – imec</a>
@@ -150,7 +162,8 @@ and released under the <a href="http://opensource.org/licenses/MIT">MIT license<
 <li><a href="#configuration"><span>Configuration</span></a></li>
 <li>
 <ul>
-<li><a href="#configuration-fields"><span>Configuration fields</span></a></li></ul></li>
+<li><a href="#configuration-fields"><span>Configuration fields</span></a></li>
+<li><a href="#explore-and-update-use-case"><span>Explore and <wbr/>Update use case</span></a></li></ul></li>
 <li><a href="#license"><span>License</span></a></li></ul>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Classes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Classes</summary>
 <div><a href="#experimentbsbm"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><span>Experiment<wbr/>Bsbm</span></a><a href="#experimenthandlerbsbm"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Class"><use href="../assets/icons.svg#icon-128"></use></svg><span>Experiment<wbr/>Handler<wbr/>Bsbm</span></a></div></details></div></details></div>
