@@ -1,6 +1,6 @@
 {
   "name": "@jbr-experiment/bsbm",
-  "version": "6.10.0",
+  "version": "6.11.0",
   "description": "BSBM experiment handler for JBR",
   "main": "index.js",
   "typings": "index",

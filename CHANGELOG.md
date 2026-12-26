@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+<a name="v6.11.0"></a>
+## [v6.11.0](https://github.com/rubensworks/jbr.js/compare/v6.10.0...v6.11.0) - 2026-12-26
+
+### Added
+* [Add Explore and Update use case to BSBM experiment (#112)](https://github.com/rubensworks/jbr.js/commit/c7bc0cd5930e09d5058ed13baa5ad33735cbe103)
+
 <a name="v6.10.0"></a>
 ## [v6.10.0](https://github.com/rubensworks/jbr.js/compare/v6.9.0...v6.10.0) - 2026-12-24
 
