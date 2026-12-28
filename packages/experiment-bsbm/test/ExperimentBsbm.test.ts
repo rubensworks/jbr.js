@@ -1,6 +1,6 @@
 import Path from 'node:path';
 import { HdtConverter, createExperimentPaths } from 'jbr';
-import type { Hook, ITaskContext, ProcessHandler } from 'jbr';
+import type { Hook, IHdtConverterOptions, ITaskContext, ProcessHandler } from 'jbr';
 import { TestLogger } from '../../jbr/test/TestLogger';
 import { ExperimentBsbm } from '../lib/ExperimentBsbm';
 
@@ -40,6 +40,25 @@ describe('ExperimentBsbm', () => {
   let endpointHandlerStopCollectingStats: any;
   let endpointHandler: ProcessHandler;
   let experiment: ExperimentBsbm;
+  let hdtGenerate: jest.SpyInstance;
+
+  function createHdtExperiment(hdtThreads?: number, hdtMemoryBudget?: string): ExperimentBsbm {
+    return new ExperimentBsbm(
+      100,
+      true,
+      hookSparqlEndpoint,
+      'http://localhost:3000/sparql',
+      'http://localhost:3001/sparql',
+      10,
+      50,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      hdtThreads,
+      hdtMemoryBudget,
+    );
+  }
 
   function createUpdateExperiment(endpointUpdateUrl?: string, updateTransactions?: number): ExperimentBsbm {
     return new ExperimentBsbm(
@@ -125,8 +144,22 @@ describe('ExperimentBsbm', () => {
     files = {};
     dirsOut = {};
     filesOut = {};
+    hdtGenerate = jest.spyOn(HdtConverter.prototype, 'generate').mockResolvedValue();
     jest.spyOn(<any> process, 'on').mockImplementation();
   });
+
+  afterEach(() => {
+    hdtGenerate.mockRestore();
+  });
+
+  function expectHdtConversion(forceOverwriteGenerated: boolean, options: IHdtConverterOptions = {}): void {
+    expect(hdtGenerate).toHaveBeenCalledTimes(1);
+    const converter: HdtConverter = hdtGenerate.mock.contexts[0];
+    expect(converter.context).toBe(context);
+    expect(converter.forceOverwriteGenerated).toBe(forceOverwriteGenerated);
+    expect(converter.scope).toBe('bsbm');
+    expect(converter.options).toEqual(options);
+  }
 
   describe('constructed', () => {
     it('on mac', async() => {
@@ -236,6 +269,25 @@ describe('ExperimentBsbm', () => {
         .toThrow(`Invalid BSBM updateTransactions 19, must be at least 20 for 10 runs`);
     });
 
+    it('with the default HDT conversion options', () => {
+      expect(experiment.hdtOptions).toEqual({});
+    });
+
+    it('with HDT conversion options that are passed to the converter', async() => {
+      await createHdtExperiment(4, '2G').prepare(context, false);
+
+      expectHdtConversion(false, { threads: 4, memoryBudget: '2G' });
+    });
+
+    it('throws on an invalid number of HDT threads', () => {
+      expect(() => createHdtExperiment(1.5)).toThrow('Invalid HDT threads 1.5, must be a positive integer');
+    });
+
+    it('throws on an invalid HDT memory budget', () => {
+      expect(() => createHdtExperiment(undefined, '-1G'))
+        .toThrow(`Invalid HDT memory budget '-1G', must be a positive number of bytes, such as 512M or 4G`);
+    });
+
     it('does not validate updateTransactions without updates', () => {
       expect(() => new ExperimentBsbm(
         100,
@@ -258,16 +310,14 @@ describe('ExperimentBsbm', () => {
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expectHdtConversion(false);
 
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(2);
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
         repoTag: ExperimentBsbm.DOCKER_IMAGE_BSBM,
       });
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
 
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(3);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
       expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
         imageName: ExperimentBsbm.DOCKER_IMAGE_BSBM,
         cmdArgs: [
@@ -284,26 +334,6 @@ describe('ExperimentBsbm', () => {
           ],
         },
         logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-generation.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-hdt.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'hdtSearch', '/output/dataset.hdt', '-q', '0' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-hdt-index.txt'),
       });
 
       expect(dirsOut).toEqual({
@@ -318,6 +348,7 @@ describe('ExperimentBsbm', () => {
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expectHdtConversion(false);
 
       expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(0);
 
@@ -332,16 +363,14 @@ describe('ExperimentBsbm', () => {
       await experiment.prepare(context, true);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, true);
+      expectHdtConversion(true);
 
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(2);
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
         repoTag: ExperimentBsbm.DOCKER_IMAGE_BSBM,
       });
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
 
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(3);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
       expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
         imageName: ExperimentBsbm.DOCKER_IMAGE_BSBM,
         cmdArgs: [
@@ -358,26 +387,6 @@ describe('ExperimentBsbm', () => {
           ],
         },
         logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-generation.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-hdt.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'hdtSearch', '/output/dataset.hdt', '-q', '0' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-hdt-index.txt'),
       });
 
       expect(dirsOut).toEqual({
@@ -392,16 +401,14 @@ describe('ExperimentBsbm', () => {
       await experiment.prepare(context, true);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, true);
+      expectHdtConversion(true);
 
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(2);
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
         repoTag: ExperimentBsbm.DOCKER_IMAGE_BSBM,
       });
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
 
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(3);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
       expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
         imageName: ExperimentBsbm.DOCKER_IMAGE_BSBM,
         cmdArgs: [
@@ -418,26 +425,6 @@ describe('ExperimentBsbm', () => {
           ],
         },
         logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-generation.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-hdt.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'hdtSearch', '/output/dataset.hdt', '-q', '0' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'bsbm-hdt-index.txt'),
       });
 
       expect(dirsOut).toEqual({
@@ -460,6 +447,7 @@ describe('ExperimentBsbm', () => {
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expect(hdtGenerate).not.toHaveBeenCalled();
 
       expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({

@@ -2,7 +2,7 @@ import * as os from 'node:os';
 import * as Path from 'node:path';
 import * as fs from 'fs-extra';
 import { HdtConverter, HttpAvailabilityLatch, secureProcessHandler } from 'jbr';
-import type { Experiment, Hook, ICleanTargets, ITaskContext, IRunTaskContext } from 'jbr';
+import type { Experiment, IHdtConverterOptions, Hook, ICleanTargets, ITaskContext, IRunTaskContext } from 'jbr';
 import type { IResultSerializer, RecordedTimestamps } from 'sparql-benchmark-runner';
 import {
   SparqlBenchmarkRunner,
@@ -32,6 +32,7 @@ export class ExperimentLdbcSnb implements Experiment {
   public readonly queryCount: number;
   public readonly querySeed: number;
   public readonly generateHdt: boolean;
+  public readonly hdtOptions: IHdtConverterOptions;
   public readonly hookSparqlEndpoint: Hook;
   public readonly endpointUrl: string;
   public readonly endpointUrlExternal: string;
@@ -61,6 +62,10 @@ export class ExperimentLdbcSnb implements Experiment {
    * @param queryTimeoutFallback
    * @param workload - One of 'interactive', 'bi', or 'all'. Defaults to 'interactive'.
    * @param queryRunnerRecordTimestamps - Result timestamps to record: 'all', 'first' or 'none'. Defaults to 'all'.
+   * @param hdtThreads - The number of threads for generating the HDT file.
+   * Defaults to the number of CPU cores, at most 8.
+   * @param hdtMemoryBudget - The approximate maximum memory for generating the HDT file, such as 4G.
+   * Defaults to half of the default Node.js heap size.
    */
   public constructor(
     scale: string,
@@ -79,6 +84,8 @@ export class ExperimentLdbcSnb implements Experiment {
     queryTimeoutFallback: number | undefined,
     workload?: string,
     queryRunnerRecordTimestamps?: string,
+    hdtThreads?: number,
+    hdtMemoryBudget?: string,
   ) {
     this.scale = scale;
     this.hadoopMemory = hadoopMemory;
@@ -102,6 +109,8 @@ export class ExperimentLdbcSnb implements Experiment {
     if (!ExperimentLdbcSnb.RECORDED_TIMESTAMPS.includes(this.queryRunnerRecordTimestamps)) {
       throw new Error(`Invalid queryRunnerRecordTimestamps '${this.queryRunnerRecordTimestamps}', must be one of ${ExperimentLdbcSnb.RECORDED_TIMESTAMPS.join(', ')}`);
     }
+    this.hdtOptions = { threads: hdtThreads, memoryBudget: hdtMemoryBudget };
+    HdtConverter.validateOptions(this.hdtOptions);
   }
 
   public get runInteractive(): boolean {
@@ -199,7 +208,7 @@ export class ExperimentLdbcSnb implements Experiment {
     }
 
     if (this.generateHdt) {
-      await new HdtConverter(context, forceOverwriteGenerated, 'ldbc-snb').generate();
+      await new HdtConverter(context, forceOverwriteGenerated, 'ldbc-snb', this.hdtOptions).generate();
     }
   }
 

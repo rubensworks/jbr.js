@@ -1,7 +1,15 @@
 import * as Path from 'node:path';
 import * as fs from 'fs-extra';
 import { secureProcessHandler, HttpAvailabilityLatch, HdtConverter } from 'jbr';
-import type { Experiment, Hook, ICleanTargets, ITaskContext, IRunTaskContext, DockerContainerHandler } from 'jbr';
+import type {
+  Experiment,
+  IHdtConverterOptions,
+  Hook,
+  ICleanTargets,
+  ITaskContext,
+  IRunTaskContext,
+  DockerContainerHandler,
+} from 'jbr';
 
 /**
  * An experiment instance for BSBM.
@@ -18,6 +26,7 @@ export class ExperimentBsbm implements Experiment {
   public readonly httpAvailabilityLatch = new HttpAvailabilityLatch();
   public readonly productCount: number;
   public readonly generateHdt: boolean;
+  public readonly hdtOptions: IHdtConverterOptions;
   public readonly hookSparqlEndpoint: Hook;
   public readonly endpointUrlRaw: string;
   public readonly endpointUrlExternal: string;
@@ -41,6 +50,10 @@ export class ExperimentBsbm implements Experiment {
    * @param endpointUpdateUrl - URL of the SPARQL endpoint for update queries. Defaults to endpointUrl.
    * @param updateTransactions - Number of products that are moved from the dataset into the update dataset,
    * one per insert. Defaults to the number of inserts of all runs.
+   * @param hdtThreads - The number of threads for generating the HDT file.
+   * Defaults to the number of CPU cores, at most 8.
+   * @param hdtMemoryBudget - The approximate maximum memory for generating the HDT file, such as 4G.
+   * Defaults to half of the default Node.js heap size.
    */
   public constructor(
     productCount: number,
@@ -54,6 +67,8 @@ export class ExperimentBsbm implements Experiment {
     useCase?: string,
     endpointUpdateUrl?: string,
     updateTransactions?: number,
+    hdtThreads?: number,
+    hdtMemoryBudget?: string,
   ) {
     this.productCount = productCount;
     this.generateHdt = generateHdt;
@@ -79,6 +94,8 @@ export class ExperimentBsbm implements Experiment {
         throw new Error(`Invalid BSBM updateTransactions ${this.updateTransactions}, must be at least ${this.requiredUpdateTransactions} for ${this.runs} runs`);
       }
     }
+    this.hdtOptions = { threads: hdtThreads, memoryBudget: hdtMemoryBudget };
+    HdtConverter.validateOptions(this.hdtOptions);
   }
 
   /**
@@ -158,7 +175,7 @@ export class ExperimentBsbm implements Experiment {
     }
 
     if (this.generateHdt) {
-      await new HdtConverter(context, forceOverwriteGenerated, 'bsbm').generate();
+      await new HdtConverter(context, forceOverwriteGenerated, 'bsbm', this.hdtOptions).generate();
     }
   }
 

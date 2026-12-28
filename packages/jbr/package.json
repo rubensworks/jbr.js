@@ -76,6 +76,7 @@
     "cross-spawn": "^7.0.3",
     "dockerode": "^5.0.0",
     "fs-extra": "^11.0.0",
+    "hdt-js": "^0.1.0",
     "ora": "^5.4.0",
     "pidtree": "^0.6.0",
     "pidusage": "^4.0.0",

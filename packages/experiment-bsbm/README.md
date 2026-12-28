@@ -59,6 +59,7 @@ All prepared files will be contained in the `generated/` directory:
 ```text
 generated/
   dataset.hdt
+  dataset.hdt.counts
   dataset.hdt.index.v1-1
   dataset.nt
   dataset_update.nt       # If useCase is exploreAndUpdate
@@ -145,7 +146,9 @@ More background information on these config options can be found in the README o
 ### Configuration fields
 
 * `productCount`: The number of products in the dataset. 91 products make about 50K triples. Defaults to 1000.
-* `generateHdt`: If a `dataset.hdt` should also be generated.
+* `generateHdt`: If a `dataset.hdt` should also be generated, together with its index `dataset.hdt.index.v1-1` and counts file `dataset.hdt.counts`, which is done with [hdt.js](https://github.com/rubensworks/hdt.js).
+* `hdtThreads`: The number of threads for generating `dataset.hdt`. Defaults to the number of CPU cores, at most 8.
+* `hdtMemoryBudget`: The approximate maximum memory for generating `dataset.hdt`, such as `4G`, beyond which triples are written to temporary files in `generated/` and merged. The Node.js heap of the conversion is set to twice this value. Defaults to half of the default Node.js heap size.
 * `endpointUrl`: URL through which the SPARQL endpoint of the `hookSparqlEndpoint` hook will be exposed from within the Docker container. When the endpoint is hosted on your main machine outside of Docker, this will be something like `http://host.docker.internal:3001/sparql`.
 * `endpointUrlExternal`: URL through which the SPARQL endpoint of the `hookSparqlEndpoint` hook will be exposed. This will be used for waiting until the endpoint is available.
 * `warmupRuns`: Number of warmup runs.

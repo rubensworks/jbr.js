@@ -73,6 +73,7 @@ All prepared files will be contained in the `generated/` directory:
 generated/
   dataset.hdt                  # If generateHdt is enabled
   dataset.hdt.index.v1-1       # If generateHdt is enabled
+  dataset.hdt.counts           # If generateHdt is enabled
   dataset.nt
   out-snb/
     social_network/
@@ -183,7 +184,9 @@ Any config changes require re-running the prepare step.
 * `queryCount`: Number of instantiations per query template. For the Interactive workload, this can not exceed the number of rows in the datagen's substitution parameter files. For the BI workload, parameter rows are repeated if a file has fewer rows (such as `bi_20_param.txt`, which always has 3 rows).
 * `querySeed`: Random seed for selecting query parameters.
 * `workload`: The workload to prepare and run: `interactive` (queries in `generated/queries/`), `bi` (queries in `generated/queries-bi/`), or `all` (both). Defaults to `interactive`.
-* `generateHdt`: If a `dataset.hdt` should also be generated.
+* `generateHdt`: If a `dataset.hdt` should also be generated, together with its index `dataset.hdt.index.v1-1` and counts file `dataset.hdt.counts`, which is done with [hdt.js](https://github.com/rubensworks/hdt.js).
+* `hdtThreads`: The number of threads for generating `dataset.hdt`. Defaults to the number of CPU cores, at most 8.
+* `hdtMemoryBudget`: The approximate maximum memory for generating `dataset.hdt`, such as `4G`, beyond which triples are written to temporary files in `generated/` and merged. The Node.js heap of the conversion is set to twice this value. Defaults to half of the default Node.js heap size.
 * `endpointUrl`: URL through which the SPARQL endpoint of the `hookSparqlEndpoint` hook will be exposed.
 * `endpointUrlExternal`: URL through which the SPARQL endpoint of the `hookSparqlEndpoint` hook will be exposed. This will be used for waiting until the endpoint is available.
 * `queryRunnerReplication`: Number of replication runs for [`sparql-benchmark-runner`](https://github.com/comunica/sparql-benchmark-runner.js).

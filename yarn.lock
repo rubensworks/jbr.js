@@ -9881,6 +9881,11 @@ before-after-hook@^2.2.0:
   resolved "https://registry.yarnpkg.com/before-after-hook/-/before-after-hook-2.2.3.tgz#c51e809c81a4e354084422b9b26bad88249c517c"
   integrity sha512-NzUnlZexiaH/46WDhANlyR2bXRopNg4F/zuSA3OpZnllCUgRaOF2znDioDWrmbNVsuZk6l9pMquQB38cfBZwkQ==
 
+big-collections@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/big-collections/-/big-collections-1.1.0.tgz#3e42ce74c304655178601e3f4abd94291d4d8bab"
+  integrity sha512-W1b8QrWd6esIZ/sxtxlTrOZI7QId5AoAnnQP/ANMjPsTWxTV9qn9FIrG6bJ7G7rCtuB3a7W71iKTx2kiqMG8Kg==
+
 bignumber.js@^11.0.0:
   version "11.1.5"
   resolved "https://registry.yarnpkg.com/bignumber.js/-/bignumber.js-11.1.5.tgz#0f678769f989e6947138d16adaaaa475a9b0bc65"
@@ -12559,6 +12564,16 @@ hasown@^2.0.2, hasown@^2.0.3:
   integrity sha512-ej4AhfhfL2Q2zpMmLo7U1Uv9+PyhIZpgQLGT1F9miIGmiCJIoCgSmczFdrc97mWT4kVY72KA+WnnhJ5pghSvSg==
   dependencies:
     function-bind "^1.1.2"
+
+hdt-js@^0.1.0:
+  version "0.1.0"
+  resolved "https://registry.yarnpkg.com/hdt-js/-/hdt-js-0.1.0.tgz#9dbac2de61976dc3e47be66310e7db82c19414bc"
+  integrity sha512-fQWySNWEWbmmsXxC1OE3kWtsLQ29o/QBCQLM6JiXa/fBxvJRV8naDphM7uDXPEs82QRCKOP59u3Fg4TZKr7aGg==
+  dependencies:
+    "@rdfjs/types" "^2.0.0"
+    asynciterator "^3.10.0"
+    big-collections "^1.1.0"
+    rdf-data-factory "^2.0.0"
 
 hdt@^3.3.2:
   version "3.3.2"

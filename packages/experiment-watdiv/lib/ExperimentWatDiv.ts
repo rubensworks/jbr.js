@@ -1,7 +1,7 @@
 import * as Path from 'node:path';
 import * as fs from 'fs-extra';
 import { HdtConverter, HttpAvailabilityLatch, secureProcessHandler } from 'jbr';
-import type { Experiment, Hook, ICleanTargets, ITaskContext, IRunTaskContext } from 'jbr';
+import type { Experiment, IHdtConverterOptions, Hook, ICleanTargets, ITaskContext, IRunTaskContext } from 'jbr';
 import type { IResultSerializer, RecordedTimestamps } from 'sparql-benchmark-runner';
 import {
   SparqlBenchmarkRunner,
@@ -21,6 +21,7 @@ export class ExperimentWatDiv implements Experiment {
   public readonly queryCount: number;
   public readonly queryRecurrence: number;
   public readonly generateHdt: boolean;
+  public readonly hdtOptions: IHdtConverterOptions;
   public readonly hookSparqlEndpoint: Hook;
   public readonly endpointUrl: string;
   public readonly endpointUrlExternal: string;
@@ -47,6 +48,10 @@ export class ExperimentWatDiv implements Experiment {
    * @param queryRunnerUrlParams - @range {json}
    * @param queryTimeoutFallback
    * @param queryRunnerRecordTimestamps - Result timestamps to record: 'all', 'first' or 'none'. Defaults to 'all'.
+   * @param hdtThreads - The number of threads for generating the HDT file.
+   * Defaults to the number of CPU cores, at most 8.
+   * @param hdtMemoryBudget - The approximate maximum memory for generating the HDT file, such as 4G.
+   * Defaults to half of the default Node.js heap size.
    */
   public constructor(
     datasetScale: number,
@@ -63,6 +68,8 @@ export class ExperimentWatDiv implements Experiment {
     queryRunnerUrlParams: Record<string, any>,
     queryTimeoutFallback: number | undefined,
     queryRunnerRecordTimestamps?: string,
+    hdtThreads?: number,
+    hdtMemoryBudget?: string,
   ) {
     this.datasetScale = datasetScale;
     this.queryCount = queryCount;
@@ -81,6 +88,8 @@ export class ExperimentWatDiv implements Experiment {
     if (!ExperimentWatDiv.RECORDED_TIMESTAMPS.includes(this.queryRunnerRecordTimestamps)) {
       throw new Error(`Invalid queryRunnerRecordTimestamps '${this.queryRunnerRecordTimestamps}', must be one of ${ExperimentWatDiv.RECORDED_TIMESTAMPS.join(', ')}`);
     }
+    this.hdtOptions = { threads: hdtThreads, memoryBudget: hdtMemoryBudget };
+    HdtConverter.validateOptions(this.hdtOptions);
   }
 
   public async prepare(context: ITaskContext, forceOverwriteGenerated: boolean): Promise<void> {
@@ -110,7 +119,7 @@ export class ExperimentWatDiv implements Experiment {
     }
 
     if (this.generateHdt) {
-      await new HdtConverter(context, forceOverwriteGenerated, 'watdiv').generate();
+      await new HdtConverter(context, forceOverwriteGenerated, 'watdiv', this.hdtOptions).generate();
     }
   }
 
