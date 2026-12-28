@@ -34,7 +34,8 @@ export class HdtConverter {
   public static readonly DOCKER_IMAGE_HDT = `rdfhdt/hdt-cpp:v1.3.3`;
   private static readonly HDT_FILES = [ 'dataset.hdt.index.v1-1', 'dataset.hdt.counts', 'dataset.hdt' ];
   /**
-   * The minimum ratio of the Node.js heap to the memory budget, as hdt-js can use about 3.5 times its budget.
+   * The minimum ratio of the Node.js heap to the memory budget,
+   * as hdt-js with one thread can need up to three times its budget.
    */
   public static readonly HEAP_TO_MEMORY_BUDGET = 4;
   private static readonly SIZE = /^(\d+(?:\.\d+)?)([KMGT]?)i?B?$/iu;
