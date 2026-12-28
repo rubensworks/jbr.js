@@ -1,6 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 import { spawn } from 'node:child_process';
 import * as Path from 'node:path';
+import { getHeapStatistics } from 'node:v8';
 import * as fs from 'fs-extra';
 import type { ITaskContext } from '../task/ITaskContext';
 
@@ -16,7 +17,8 @@ export interface IHdtConverterOptions {
   /**
    * The approximate maximum memory for collecting triples, such as 512M or 4G,
    * beyond which they are written to temporary files and merged.
-   * The Node.js heap of the conversion is set to twice this size.
+   * The conversion can use a few times this memory.
+   * If needed, the Node.js heap of the conversion is raised to four times this size.
    * Defaults to half of the default Node.js heap size.
    */
   memoryBudget?: string;
@@ -31,6 +33,10 @@ export class HdtConverter {
    */
   public static readonly DOCKER_IMAGE_HDT = `rdfhdt/hdt-cpp:v1.3.3`;
   private static readonly HDT_FILES = [ 'dataset.hdt.index.v1-1', 'dataset.hdt.counts', 'dataset.hdt' ];
+  /**
+   * The minimum ratio of the Node.js heap to the memory budget, as hdt-js can use about 3.5 times its budget.
+   */
+  public static readonly HEAP_TO_MEMORY_BUDGET = 4;
   private static readonly SIZE = /^(\d+(?:\.\d+)?)([KMGT]?)i?B?$/iu;
   private static readonly SIZE_UNITS: Record<string, number> = {
     '': 1,
@@ -131,8 +137,12 @@ export class HdtConverter {
    * @param logFilePath The file to write the output of the process to.
    */
   public async runHdtJs(args: string[], temporaryDirectory: string, logFilePath: string): Promise<void> {
-    const nodeArgs = this.options.memoryBudget ?
-        [ `--max-old-space-size=${Math.ceil(2 * HdtConverter.parseSize(this.options.memoryBudget) / 2 ** 20)}` ] :
+    // Only raise the heap, as lowering it below the default can make hdt-js run out of memory
+    const heapSize = this.options.memoryBudget ?
+      HdtConverter.HEAP_TO_MEMORY_BUDGET * HdtConverter.parseSize(this.options.memoryBudget) :
+      0;
+    const nodeArgs = heapSize > getHeapStatistics().heap_size_limit ?
+        [ `--max-old-space-size=${Math.ceil(heapSize / 2 ** 20)}` ] :
         [];
     const childProcess = spawn(process.execPath, [ ...nodeArgs, require.resolve('hdt-js/bin/hdt-js.js'), ...args ], {
       env: { ...process.env, TMPDIR: temporaryDirectory, TMP: temporaryDirectory, TEMP: temporaryDirectory },
