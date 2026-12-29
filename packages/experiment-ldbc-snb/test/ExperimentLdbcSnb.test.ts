@@ -1,6 +1,6 @@
 import * as os from 'node:os';
 import Path from 'node:path';
-import type { Hook, ITaskContext, ProcessHandler } from 'jbr';
+import type { Hook, IHdtConverterOptions, ITaskContext, ProcessHandler } from 'jbr';
 import { HdtConverter, createExperimentPaths } from 'jbr';
 import { QueryLoaderFile, SparqlBenchmarkRunner } from 'sparql-benchmark-runner';
 import { runConfig } from 'sparql-query-parameter-instantiator';
@@ -97,6 +97,7 @@ describe('ExperimentLdbcSnb', () => {
   let endpointHandlerStopCollectingStats: any;
   let endpointHandler: ProcessHandler;
   let experiment: ExperimentLdbcSnb;
+  let hdtGenerate: jest.SpyInstance;
   let generated: string;
   let socialNetwork: string;
   let substitutionParameters: string;
@@ -166,11 +167,30 @@ describe('ExperimentLdbcSnb', () => {
     filesOut = {};
     dirsRemoved = [];
     dirContents = {};
+    hdtGenerate = jest.spyOn(HdtConverter.prototype, 'generate').mockResolvedValue();
     jest.spyOn(<any> process, 'on').mockImplementation();
     jest.clearAllMocks();
   });
 
-  function createExperiment(workload?: string, queryRunnerRecordTimestamps?: string): ExperimentLdbcSnb {
+  afterEach(() => {
+    hdtGenerate.mockRestore();
+  });
+
+  function expectHdtConversion(forceOverwriteGenerated: boolean, options: IHdtConverterOptions = {}): void {
+    expect(hdtGenerate).toHaveBeenCalledTimes(1);
+    const converter: HdtConverter = hdtGenerate.mock.contexts[0];
+    expect(converter.context).toBe(context);
+    expect(converter.forceOverwriteGenerated).toBe(forceOverwriteGenerated);
+    expect(converter.scope).toBe('ldbc-snb');
+    expect(converter.options).toEqual(options);
+  }
+
+  function createExperiment(
+    workload?: string,
+    queryRunnerRecordTimestamps?: string,
+    hdtThreads?: number,
+    hdtMemoryBudget?: string,
+  ): ExperimentLdbcSnb {
     return new ExperimentLdbcSnb(
       '0.1',
       '4G',
@@ -188,6 +208,8 @@ describe('ExperimentLdbcSnb', () => {
       600,
       workload,
       queryRunnerRecordTimestamps,
+      hdtThreads,
+      hdtMemoryBudget,
     );
   }
 
@@ -235,6 +257,25 @@ describe('ExperimentLdbcSnb', () => {
   }
 
   describe('constructor', () => {
+    it('should use the default HDT conversion options', () => {
+      expect(experiment.hdtOptions).toEqual({});
+    });
+
+    it('should accept HDT conversion options', () => {
+      expect(createExperiment(undefined, undefined, 2, '512M').hdtOptions)
+        .toEqual({ threads: 2, memoryBudget: '512M' });
+    });
+
+    it('should throw on an invalid number of HDT threads', () => {
+      expect(() => createExperiment(undefined, undefined, 0))
+        .toThrow('Invalid HDT threads 0, must be a positive integer');
+    });
+
+    it('should throw on an invalid HDT memory budget', () => {
+      expect(() => createExperiment(undefined, undefined, undefined, 'lots'))
+        .toThrow(`Invalid HDT memory budget 'lots', must be a positive number of bytes, such as 512M or 4G`);
+    });
+
     it('should default to the interactive workload', () => {
       expect(experiment.workload).toBe('interactive');
       expect(createExperiment().workload).toBe('interactive');
@@ -337,6 +378,7 @@ ldbc.snb.datagen.serializer.staticSerializer:ldbc.snb.datagen.serializer.snb.tur
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expect(hdtGenerate).not.toHaveBeenCalled();
       expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(0);
       expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(0);
       expectPostDatagen();
@@ -467,6 +509,10 @@ ldbc.snb.datagen.serializer.staticSerializer:ldbc.snb.datagen.serializer.snb.tur
         1_000,
         {},
         600,
+        undefined,
+        undefined,
+        4,
+        '2G',
       );
 
       await experiment.prepare(context, false);
@@ -477,21 +523,9 @@ ldbc.snb.datagen.serializer.staticSerializer:ldbc.snb.datagen.serializer.snb.tur
         400,
         1,
       );
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(2);
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'ldbc-snb-hdt.txt'),
-      });
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(0);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(0);
+      expectHdtConversion(false, { threads: 4, memoryBudget: '2G' });
     });
 
     it('should use the given scale and memory for the datagen', async() => {

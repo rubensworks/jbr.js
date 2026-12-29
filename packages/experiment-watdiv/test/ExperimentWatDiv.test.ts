@@ -1,5 +1,5 @@
 import Path from 'node:path';
-import type { Hook, ITaskContext, ProcessHandler } from 'jbr';
+import type { Hook, IHdtConverterOptions, ITaskContext, ProcessHandler } from 'jbr';
 import { HdtConverter, createExperimentPaths } from 'jbr';
 import { SparqlBenchmarkRunner } from 'sparql-benchmark-runner';
 import { TestLogger } from '../../jbr/test/TestLogger';
@@ -59,6 +59,7 @@ describe('ExperimentWatDiv', () => {
   let endpointHandlerStopCollectingStats: any;
   let endpointHandler: ProcessHandler;
   let experiment: ExperimentWatDiv;
+  let hdtGenerate: jest.SpyInstance;
   beforeEach(() => {
     context = {
       cwd: 'CWD',
@@ -119,11 +120,29 @@ describe('ExperimentWatDiv', () => {
     files = {};
     dirsOut = {};
     filesOut = {};
+    hdtGenerate = jest.spyOn(HdtConverter.prototype, 'generate').mockResolvedValue();
     jest.spyOn(<any> process, 'on').mockImplementation();
   });
 
+  afterEach(() => {
+    hdtGenerate.mockRestore();
+  });
+
+  function expectHdtConversion(forceOverwriteGenerated: boolean, options: IHdtConverterOptions = {}): void {
+    expect(hdtGenerate).toHaveBeenCalledTimes(1);
+    const converter: HdtConverter = hdtGenerate.mock.contexts[0];
+    expect(converter.context).toBe(context);
+    expect(converter.forceOverwriteGenerated).toBe(forceOverwriteGenerated);
+    expect(converter.scope).toBe('watdiv');
+    expect(converter.options).toEqual(options);
+  }
+
   describe('constructor', () => {
-    function createExperiment(queryRunnerRecordTimestamps?: string): ExperimentWatDiv {
+    function createExperiment(
+      queryRunnerRecordTimestamps?: string,
+      hdtThreads?: number,
+      hdtMemoryBudget?: string,
+    ): ExperimentWatDiv {
       return new ExperimentWatDiv(
         1,
         5,
@@ -139,6 +158,8 @@ describe('ExperimentWatDiv', () => {
         {},
         600,
         queryRunnerRecordTimestamps,
+        hdtThreads,
+        hdtMemoryBudget,
       );
     }
 
@@ -153,6 +174,25 @@ describe('ExperimentWatDiv', () => {
     it('should throw on an invalid value for recording result timestamps', () => {
       expect(() => createExperiment('some')).toThrow(`Invalid queryRunnerRecordTimestamps 'some', must be one of all, first, none`);
     });
+
+    it('should use the default HDT conversion options', () => {
+      expect(experiment.hdtOptions).toEqual({});
+    });
+
+    it('should pass HDT conversion options to the converter', async() => {
+      await createExperiment(undefined, 4, '2G').prepare(context, false);
+
+      expectHdtConversion(false, { threads: 4, memoryBudget: '2G' });
+    });
+
+    it('should throw on an invalid number of HDT threads', () => {
+      expect(() => createExperiment(undefined, 0)).toThrow('Invalid HDT threads 0, must be a positive integer');
+    });
+
+    it('should throw on an invalid HDT memory budget', () => {
+      expect(() => createExperiment(undefined, undefined, 'lots'))
+        .toThrow(`Invalid HDT memory budget 'lots', must be a positive number of bytes, such as 512M or 4G`);
+    });
   });
 
   describe('prepare', () => {
@@ -160,16 +200,14 @@ describe('ExperimentWatDiv', () => {
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expectHdtConversion(false);
 
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(2);
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
         repoTag: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
       });
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
 
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(3);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
       expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
         imageName: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
         cmdArgs: [ '-s', '1', '-q', '5', '-r', '1' ],
@@ -179,26 +217,6 @@ describe('ExperimentWatDiv', () => {
           ],
         },
         logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-generation.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-hdt.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'hdtSearch', '/output/dataset.hdt', '-q', '0' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-hdt-index.txt'),
       });
 
       expect(dirsOut).toEqual({
@@ -213,6 +231,7 @@ describe('ExperimentWatDiv', () => {
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expectHdtConversion(false);
 
       expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(0);
 
@@ -227,16 +246,14 @@ describe('ExperimentWatDiv', () => {
       await experiment.prepare(context, true);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, true);
+      expectHdtConversion(true);
 
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(2);
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
         repoTag: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
       });
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
 
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(3);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
       expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
         imageName: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
         cmdArgs: [ '-s', '1', '-q', '5', '-r', '1' ],
@@ -246,26 +263,6 @@ describe('ExperimentWatDiv', () => {
           ],
         },
         logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-generation.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-hdt.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'hdtSearch', '/output/dataset.hdt', '-q', '0' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-hdt-index.txt'),
       });
 
       expect(dirsOut).toEqual({
@@ -280,16 +277,14 @@ describe('ExperimentWatDiv', () => {
       await experiment.prepare(context, true);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, true);
+      expectHdtConversion(true);
 
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(2);
+      expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
         repoTag: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
       });
-      expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
-        repoTag: HdtConverter.DOCKER_IMAGE_HDT,
-      });
 
-      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(3);
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
       expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
         imageName: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
         cmdArgs: [ '-s', '1', '-q', '5', '-r', '1' ],
@@ -299,26 +294,6 @@ describe('ExperimentWatDiv', () => {
           ],
         },
         logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-generation.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'rdf2hdt', '/output/dataset.nt', '/output/dataset.hdt' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-hdt.txt'),
-      });
-      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
-        imageName: HdtConverter.DOCKER_IMAGE_HDT,
-        cmdArgs: [ 'hdtSearch', '/output/dataset.hdt', '-q', '0' ],
-        hostConfig: {
-          Binds: [
-            `${context.experimentPaths.generated}:/output`,
-          ],
-        },
-        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-hdt-index.txt'),
       });
 
       expect(dirsOut).toEqual({
@@ -346,6 +321,7 @@ describe('ExperimentWatDiv', () => {
       await experiment.prepare(context, false);
 
       expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expect(hdtGenerate).not.toHaveBeenCalled();
 
       expect(context.docker.imagePuller.pull).toHaveBeenCalledTimes(1);
       expect(context.docker.imagePuller.pull).toHaveBeenCalledWith({
