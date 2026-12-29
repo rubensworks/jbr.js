@@ -216,6 +216,19 @@ describe('ExperimentLargeRdfBench', () => {
       expect(ZenodoArchive).not.toHaveBeenCalled();
     });
 
+    it('prepares the hooks after the generated files', async() => {
+      jest.mocked(hookSparqlEndpoint.prepare).mockImplementation(async() => {
+        await expect(fs.pathExists(generated('manifest.json'))).resolves.toBe(true);
+      });
+      jest.mocked(hookSources[1].prepare).mockImplementation(async() => {
+        await expect(fs.pathExists(generated('datasets', 'B.nt'))).resolves.toBe(true);
+      });
+      await createExperiment().prepare(context, false);
+
+      expect(hookSparqlEndpoint.prepare).toHaveBeenCalledWith(context, false);
+      expect(hookSources[1].prepare).toHaveBeenCalledWith(context, false);
+    });
+
     it('generates a validated sample', async() => {
       await createExperiment().prepare(context, false);
 
