@@ -128,7 +128,7 @@ describe('HdtConverter', () => {
     }
 
     it('should pass the options to hdt-js, and raise the heap for the memory budget', async() => {
-      mockHeapSizeLimit(128 * 2 ** 20);
+      mockHeapSizeLimit(64 * 2 ** 20);
       const spawn = jest.spyOn(childProcess, 'spawn');
 
       await new HdtConverter(context, false, 'test', { threads: 2, memoryBudget: '64M' }).generate();
@@ -138,7 +138,7 @@ describe('HdtConverter', () => {
       const [ createCommand, createArgs, createOptions ] = spawn.mock.calls[0];
       expect(createCommand).toBe(process.execPath);
       expect(createArgs).toEqual([
-        '--max-old-space-size=256',
+        '--max-old-space-size=128',
         require.resolve('hdt-js/bin/hdt-js.js'),
         'create',
         Path.join(generated, 'dataset.nt'),
@@ -153,7 +153,7 @@ describe('HdtConverter', () => {
       expect(Path.dirname(temporaryDirectory)).toBe(generated);
       expect(createOptions).toMatchObject({ env: { TMPDIR: temporaryDirectory }});
       expect(spawn.mock.calls[1][1]).toEqual([
-        '--max-old-space-size=256',
+        '--max-old-space-size=128',
         require.resolve('hdt-js/bin/hdt-js.js'),
         'index',
         Path.join(temporaryDirectory, 'dataset.hdt'),
@@ -164,7 +164,7 @@ describe('HdtConverter', () => {
     });
 
     it('should not lower the heap for the memory budget', async() => {
-      mockHeapSizeLimit(256 * 2 ** 20);
+      mockHeapSizeLimit(128 * 2 ** 20);
       const spawn = jest.spyOn(childProcess, 'spawn');
 
       await new HdtConverter(context, false, 'test', { memoryBudget: '64M' }).generate();

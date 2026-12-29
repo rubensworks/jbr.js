@@ -12565,10 +12565,10 @@ hasown@^2.0.2, hasown@^2.0.3:
   dependencies:
     function-bind "^1.1.2"
 
-hdt-js@^0.1.0:
-  version "0.1.0"
-  resolved "https://registry.yarnpkg.com/hdt-js/-/hdt-js-0.1.0.tgz#9dbac2de61976dc3e47be66310e7db82c19414bc"
-  integrity sha512-fQWySNWEWbmmsXxC1OE3kWtsLQ29o/QBCQLM6JiXa/fBxvJRV8naDphM7uDXPEs82QRCKOP59u3Fg4TZKr7aGg==
+hdt-js@^0.1.1:
+  version "0.1.1"
+  resolved "https://registry.yarnpkg.com/hdt-js/-/hdt-js-0.1.1.tgz#ea7c79901464b2773077c0520a64cd79dd23f540"
+  integrity sha512-QAzVtZYB128Mwy1B/z71p1g9/Fp7i0sK0ASP0je3eBsf7ukEMfysLzfYSMINeAEUarGd8L8DN+raWxrmjKStkA==
   dependencies:
     "@rdfjs/types" "^2.0.0"
     asynciterator "^3.10.0"

@@ -17,8 +17,7 @@ export interface IHdtConverterOptions {
   /**
    * The approximate maximum memory for collecting triples, such as 512M or 4G,
    * beyond which they are written to temporary files and merged.
-   * The conversion can use a few times this memory.
-   * If needed, the Node.js heap of the conversion is raised to four times this size.
+   * If needed, the Node.js heap of the conversion is raised to twice this size.
    * Defaults to half of the default Node.js heap size.
    */
   memoryBudget?: string;
@@ -34,10 +33,9 @@ export class HdtConverter {
   public static readonly DOCKER_IMAGE_HDT = `rdfhdt/hdt-cpp:v1.3.3`;
   private static readonly HDT_FILES = [ 'dataset.hdt.index.v1-1', 'dataset.hdt.counts', 'dataset.hdt' ];
   /**
-   * The minimum ratio of the Node.js heap to the memory budget,
-   * as hdt-js with one thread can need up to three times its budget.
+   * The minimum ratio of the Node.js heap to the memory budget, which hdt-js also uses for its default budget.
    */
-  public static readonly HEAP_TO_MEMORY_BUDGET = 4;
+  public static readonly HEAP_TO_MEMORY_BUDGET = 2;
   private static readonly SIZE = /^(\d+(?:\.\d+)?)([KMGT]?)i?B?$/iu;
   private static readonly SIZE_UNITS: Record<string, number> = {
     '': 1,
