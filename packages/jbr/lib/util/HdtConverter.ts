@@ -1,6 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 import { spawn } from 'node:child_process';
 import * as Path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { getHeapStatistics } from 'node:v8';
 import * as fs from 'fs-extra';
 import type { ITaskContext } from '../task/ITaskContext';
@@ -21,6 +22,11 @@ export interface IHdtConverterOptions {
    * Defaults to half of the default Node.js heap size.
    */
   memoryBudget?: string;
+  /**
+   * The name of the dataset file in the generated directory, which may be compressed with gzip,
+   * such as dataset.nt.gz. Defaults to dataset.nt.
+   */
+  dataset?: string;
 }
 
 /**
@@ -104,19 +110,23 @@ export class HdtConverter {
     try {
       const temporaryHdt = Path.join(temporaryDirectory, 'dataset.hdt');
       const memoryBudgetArgs = this.options.memoryBudget ? [ '--memory-budget', this.options.memoryBudget ] : [];
+      let start = performance.now();
       await this.runHdtJs([
         'create',
-        Path.join(generated, 'dataset.nt'),
+        Path.join(generated, this.options.dataset ?? 'dataset.nt'),
         '-o',
         temporaryHdt,
         ...this.options.threads ? [ '--threads', String(this.options.threads) ] : [],
         ...memoryBudgetArgs,
       ], temporaryDirectory, Path.join(logs, `${this.scope}-hdt.txt`));
+      this.context.logger.info(`  Created the HDT file in ${HdtConverter.secondsSince(start)} s`);
+      start = performance.now();
       await this.runHdtJs(
         [ 'index', temporaryHdt, ...memoryBudgetArgs ],
         temporaryDirectory,
         Path.join(logs, `${this.scope}-hdt-index.txt`),
       );
+      this.context.logger.info(`  Created its index and counts file in ${HdtConverter.secondsSince(start)} s`);
 
       // Remove the old HDT file first and move the new one last, so that an interrupted move causes a regeneration
       await fs.rm(Path.join(generated, 'dataset.hdt'), { force: true });
@@ -127,6 +137,14 @@ export class HdtConverter {
       this.context.cleanupHandlers.splice(this.context.cleanupHandlers.indexOf(cleanup), 1);
       await cleanup();
     }
+  }
+
+  /**
+   * The seconds since a time of performance.now(), with one decimal.
+   * @param start A time of performance.now().
+   */
+  public static secondsSince(start: number): string {
+    return ((performance.now() - start) / 1_000).toFixed(1);
   }
 
   /**

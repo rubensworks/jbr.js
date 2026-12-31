@@ -142,6 +142,7 @@ describe('ExperimentWatDiv', () => {
       queryRunnerRecordTimestamps?: string,
       hdtThreads?: number,
       hdtMemoryBudget?: string,
+      compressDataset?: boolean,
     ): ExperimentWatDiv {
       return new ExperimentWatDiv(
         1,
@@ -160,6 +161,7 @@ describe('ExperimentWatDiv', () => {
         queryRunnerRecordTimestamps,
         hdtThreads,
         hdtMemoryBudget,
+        compressDataset,
       );
     }
 
@@ -183,6 +185,43 @@ describe('ExperimentWatDiv', () => {
       await createExperiment(undefined, 4, '2G').prepare(context, false);
 
       expectHdtConversion(false, { threads: 4, memoryBudget: '2G' });
+    });
+
+    it('should not compress the dataset by default', () => {
+      expect(experiment.compressDataset).toBe(false);
+    });
+
+    it('should generate a compressed dataset, and convert it to HDT', async() => {
+      await createExperiment(undefined, 4, '2G', true).prepare(context, false);
+
+      expect(context.docker.containerCreator.start).toHaveBeenCalledWith({
+        imageName: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
+        entrypoint: [ '/bin/bash', '-c', ExperimentWatDiv.SCRIPT_WATDIV_COMPRESSED, 'watdiv' ],
+        cmdArgs: [ '1', '5', '1' ],
+        hostConfig: {
+          Binds: [
+            `${context.experimentPaths.generated}:/output`,
+          ],
+        },
+        logFilePath: Path.join(context.experimentPaths.output, 'logs', 'watdiv-generation.txt'),
+      });
+      expectHdtConversion(false, { threads: 4, memoryBudget: '2G', dataset: 'dataset.nt.gz' });
+    });
+
+    it('should skip generating a compressed dataset that exists', async() => {
+      files[Path.join(context.experimentPaths.generated, 'dataset.nt.gz')] = true;
+
+      await createExperiment(undefined, undefined, undefined, true).prepare(context, false);
+
+      expect(context.docker.containerCreator.start).not.toHaveBeenCalled();
+    });
+
+    it('should generate a compressed dataset if only an uncompressed one exists', async() => {
+      files[Path.join(context.experimentPaths.generated, 'dataset.nt')] = true;
+
+      await createExperiment(undefined, undefined, undefined, true).prepare(context, false);
+
+      expect(context.docker.containerCreator.start).toHaveBeenCalledTimes(1);
     });
 
     it('should throw on an invalid number of HDT threads', () => {

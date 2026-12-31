@@ -4,6 +4,7 @@ import * as os from 'node:os';
 import * as Path from 'node:path';
 import { PassThrough } from 'node:stream';
 import v8 from 'node:v8';
+import { gzipSync } from 'node:zlib';
 import * as fs from 'fs-extra';
 import { HdtDocument } from 'hdt-js';
 import type { ITaskContext } from '../../lib/task/ITaskContext';
@@ -120,6 +121,20 @@ describe('HdtConverter', () => {
       await expect(temporaryDirectories()).resolves.toEqual([]);
       expect(context.cleanupHandlers).toEqual([]);
       expect(context.logger.info).toHaveBeenCalledWith(`Converting test dataset to HDT`);
+      expect(context.logger.info)
+        .toHaveBeenCalledWith(expect.stringMatching(/^ {2}Created the HDT file in \d+\.\d s$/u));
+      expect(context.logger.info)
+        .toHaveBeenCalledWith(expect.stringMatching(/^ {2}Created its index and counts file in \d+\.\d s$/u));
+    });
+
+    it('should generate an HDT file from a dataset compressed with gzip', async() => {
+      await fs.remove(Path.join(generated, 'dataset.nt'));
+      await fs.writeFile(Path.join(generated, 'dataset.nt.gz'), gzipSync(N_TRIPLES));
+
+      await new HdtConverter(context, false, 'test', { dataset: 'dataset.nt.gz' }).generate();
+
+      await expect(countTriples(Path.join(generated, 'dataset.hdt'))).resolves.toBe(3);
+      await expect(fs.pathExists(Path.join(generated, 'dataset.hdt.counts'))).resolves.toBe(true);
     });
 
     function mockHeapSizeLimit(bytes: number): void {

@@ -86,6 +86,24 @@ describe('DockerContainerCreator', () => {
       });
     });
 
+    it('creates a container with an entrypoint', async() => {
+      await creator.start({
+        imageName: 'IMAGE',
+        entrypoint: [ '/bin/bash', '-c', 'echo $1', 'name' ],
+        cmdArgs: [ 'a' ],
+      });
+
+      expect(dockerode.createContainer).toHaveBeenCalledWith({
+        Image: 'IMAGE',
+        Tty: true,
+        Cmd: [ 'a' ],
+        Entrypoint: [ '/bin/bash', '-c', 'echo $1', 'name' ],
+        AttachStdout: true,
+        AttachStderr: true,
+        HostConfig: {},
+      });
+    });
+
     it('creates a container via the proper steps optional fields', async() => {
       const handler = await creator.start({
         imageName: 'IMAGE',

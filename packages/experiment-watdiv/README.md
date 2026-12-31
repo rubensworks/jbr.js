@@ -135,6 +135,7 @@ More background information on these config options can be found in the README o
 * `generateHdt`: If a `dataset.hdt` should also be generated, together with its index `dataset.hdt.index.v1-1` and counts file `dataset.hdt.counts`, which is done with [hdt.js](https://github.com/rubensworks/hdt.js).
 * `hdtThreads`: The number of threads for generating `dataset.hdt`. Defaults to the number of CPU cores, at most 8.
 * `hdtMemoryBudget`: The approximate maximum memory for generating `dataset.hdt`, such as `4G`, beyond which triples are written to temporary files in `generated/` and merged. The conversion can use more than this memory, such as 0.4 GB with `hdtThreads` 1 and 0.7 GB with 4 threads for a budget of `256M` and LDBC SNB scale 0.1. If needed, the Node.js heap of the conversion is raised to twice this value. Defaults to half of the default Node.js heap size.
+* `compressDataset`: If the dataset is written compressed with gzip as `dataset.nt.gz` instead of `dataset.nt`, which takes about 19 times less space, and from which `dataset.hdt` is then generated. Hooks that read `dataset.nt` can not be used with it. Defaults to `false`.
 * `endpointUrl`: URL through which the SPARQL endpoint of the `hookSparqlEndpoint` hook will be exposed.
 * `endpointUrlExternal`: URL through which the SPARQL endpoint of the `hookSparqlEndpoint` hook will be exposed. This will be used for waiting until the endpoint is available.
 * `queryRunnerReplication`: Number of replication runs for [`sparql-benchmark-runner`](https://github.com/comunica/sparql-benchmark-runner.js).

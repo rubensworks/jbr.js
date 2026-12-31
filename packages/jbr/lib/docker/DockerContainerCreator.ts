@@ -25,6 +25,7 @@ export class DockerContainerCreator {
       Image: options.imageName,
       Tty: true,
       Cmd: options.cmdArgs,
+      Entrypoint: options.entrypoint,
       Env: options.env,
       AttachStdout: true,
       AttachStderr: true,
@@ -77,6 +78,10 @@ export interface IDockerContainerCreatorArgs {
   containerName?: string;
   imageName: string;
   cmdArgs?: string[];
+  /**
+   * Overrides the entrypoint of the image.
+   */
+  entrypoint?: string[];
   /**
    * Environment variables, in the form 'KEY=value'.
    */

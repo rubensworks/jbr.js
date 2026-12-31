@@ -16,11 +16,29 @@ import {
 export class ExperimentWatDiv implements Experiment {
   public static readonly RECORDED_TIMESTAMPS = [ 'all', 'first', 'none' ];
   public static readonly DOCKER_IMAGE_WATDIV = `comunica/watdiv@sha256:2fac67737d6dddd75ea023b90bba2a1c7432a00e233791a802e374e3d2a8ec3b`;
+  /**
+   * The script of the WatDiv image, but compressing the dataset with gzip as it is generated,
+   * and only moving it in place once the queries are generated, so that a failed generation is redone.
+   * Its arguments are the scale, query count, and recurrence factor.
+   */
+  public static readonly SCRIPT_WATDIV_COMPRESSED = `set -eo pipefail
+MODEL=/opt/watdiv/model/wsdbm-data-model.txt
+echo "Generating model $MODEL with scale $1, compressed with gzip"
+./watdiv -d $MODEL $1 | gzip > /output/dataset.nt.gz.part
+mkdir -p /output/queries
+for query in /opt/watdiv/testsuite/*.txt; do
+  query=$(basename $query)
+  echo "Generating query $query with count $2 and recurrence factor $3"
+  ./watdiv -q $MODEL /opt/watdiv/testsuite/$query $2 $3 > /output/queries/$query
+done
+mv /output/dataset.nt.gz.part /output/dataset.nt.gz`;
+
   public readonly httpAvailabilityLatch = new HttpAvailabilityLatch();
   public readonly datasetScale: number;
   public readonly queryCount: number;
   public readonly queryRecurrence: number;
   public readonly generateHdt: boolean;
+  public readonly compressDataset: boolean;
   public readonly hdtOptions: IHdtConverterOptions;
   public readonly hookSparqlEndpoint: Hook;
   public readonly endpointUrl: string;
@@ -52,6 +70,8 @@ export class ExperimentWatDiv implements Experiment {
    * Defaults to the number of CPU cores, at most 8.
    * @param hdtMemoryBudget - The approximate maximum memory for generating the HDT file, such as 4G.
    * Defaults to half of the default Node.js heap size.
+   * @param compressDataset - If the dataset is written compressed with gzip as dataset.nt.gz instead of dataset.nt,
+   * which takes about 19 times less space. Defaults to false.
    */
   public constructor(
     datasetScale: number,
@@ -70,11 +90,13 @@ export class ExperimentWatDiv implements Experiment {
     queryRunnerRecordTimestamps?: string,
     hdtThreads?: number,
     hdtMemoryBudget?: string,
+    compressDataset?: boolean,
   ) {
     this.datasetScale = datasetScale;
     this.queryCount = queryCount;
     this.queryRecurrence = queryRecurrence;
     this.generateHdt = generateHdt;
+    this.compressDataset = compressDataset ?? false;
     this.hookSparqlEndpoint = hookSparqlEndpoint;
     this.endpointUrl = endpointUrl;
     this.endpointUrlExternal = endpointUrlExternal ?? endpointUrl;
@@ -101,13 +123,20 @@ export class ExperimentWatDiv implements Experiment {
 
     // Prepare dataset
     context.logger.info(`Generating WatDiv dataset and queries`);
-    if (!forceOverwriteGenerated && await fs.pathExists(Path.join(context.experimentPaths.generated, 'dataset.nt'))) {
+    const dataset = this.compressDataset ? 'dataset.nt.gz' : 'dataset.nt';
+    if (!forceOverwriteGenerated && await fs.pathExists(Path.join(context.experimentPaths.generated, dataset))) {
       context.logger.info(`  Skipped`);
     } else {
       await context.docker.imagePuller.pull({ repoTag: ExperimentWatDiv.DOCKER_IMAGE_WATDIV });
+      const args = [ String(this.datasetScale), String(this.queryCount), String(this.queryRecurrence) ];
       await (await context.docker.containerCreator.start({
         imageName: ExperimentWatDiv.DOCKER_IMAGE_WATDIV,
-        cmdArgs: [ '-s', String(this.datasetScale), '-q', String(this.queryCount), '-r', String(this.queryRecurrence) ],
+        ...this.compressDataset ?
+            {
+              entrypoint: [ '/bin/bash', '-c', ExperimentWatDiv.SCRIPT_WATDIV_COMPRESSED, 'watdiv' ],
+              cmdArgs: args,
+            } :
+            { cmdArgs: [ '-s', args[0], '-q', args[1], '-r', args[2] ]},
         hostConfig: {
           Binds: [
             `${context.experimentPaths.generated}:/output`,
@@ -119,7 +148,8 @@ export class ExperimentWatDiv implements Experiment {
     }
 
     if (this.generateHdt) {
-      await new HdtConverter(context, forceOverwriteGenerated, 'watdiv', this.hdtOptions).generate();
+      const options = this.compressDataset ? { ...this.hdtOptions, dataset } : this.hdtOptions;
+      await new HdtConverter(context, forceOverwriteGenerated, 'watdiv', options).generate();
     }
   }
 
