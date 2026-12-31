@@ -39,7 +39,7 @@ describe('TaskRun', () => {
       closeExperiment: jest.fn(),
       cleanupHandlers: [],
       logger: <any> new TestLogger(),
-      docker: <any> {},
+      docker: <any> { containerCreator: { removeLeftovers: jest.fn(async() => 0) }},
     };
     task = new TaskRun(context, undefined, undefined);
 
@@ -58,6 +58,15 @@ describe('TaskRun', () => {
   });
 
   describe('run', () => {
+    it('removes containers that an earlier jbr process left behind', async() => {
+      files[Path.join('CWD', 'generated', '.prepared')] = true;
+      jest.mocked(context.docker.containerCreator.removeLeftovers).mockResolvedValue(2);
+      await task.run();
+      expect(context.docker.containerCreator.removeLeftovers).toHaveBeenCalledTimes(1);
+      expect(context.logger.info)
+        .toHaveBeenCalledWith('Removed 2 container(s) that an earlier jbr process left behind');
+    });
+
     it('runs an experiment with an existing marker file', async() => {
       files[Path.join('CWD', 'generated', '.prepared')] = true;
       await task.run();

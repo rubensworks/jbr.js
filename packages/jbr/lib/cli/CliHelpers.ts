@@ -57,7 +57,7 @@ export async function wrapCommandHandler(
     verbose,
     logger: createCliLogger(verbose ? 'verbose' : 'info'),
     docker: {
-      containerCreator: new DockerContainerCreator(dockerode),
+      containerCreator: new DockerContainerCreator(dockerode, Path.resolve(cwd)),
       imageBuilder: new DockerImageBuilder(dockerode),
       imagePuller: new DockerImagePuller(dockerode),
       networkCreator: new DockerNetworkCreator(dockerode),
