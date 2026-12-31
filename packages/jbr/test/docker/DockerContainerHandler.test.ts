@@ -40,7 +40,7 @@ describe('DockerContainerHandler', () => {
     it('kills and removes a container', async() => {
       await handler.close();
       expect(container.kill).toHaveBeenCalledWith();
-      expect(container.remove).toHaveBeenCalledWith();
+      expect(container.remove).toHaveBeenCalledWith({ v: true });
     });
   });
 

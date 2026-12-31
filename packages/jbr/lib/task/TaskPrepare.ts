@@ -22,6 +22,10 @@ export class TaskPrepare {
   }
 
   public async prepare(): Promise<void> {
+    const leftovers = await this.context.docker.containerCreator.removeLeftovers();
+    if (leftovers > 0) {
+      this.context.logger.info(`Removed ${leftovers} container(s) that an earlier jbr process left behind`);
+    }
     // Remove hidden marker file if it exists
     const markerPath = ExperimentLoader.getPreparedMarkerPath(this.context.experimentPaths.root);
     if (await fs.pathExists(markerPath)) {

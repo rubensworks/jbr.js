@@ -21,6 +21,10 @@ export class TaskRun {
 
   public async run(): Promise<void> {
     await ExperimentLoader.requireExperimentPrepared(this.context.experimentPaths.root);
+    const leftovers = await this.context.docker.containerCreator.removeLeftovers();
+    if (leftovers > 0) {
+      this.context.logger.info(`Removed ${leftovers} container(s) that an earlier jbr process left behind`);
+    }
     const { experiments, experimentPathsArray } = await (await ExperimentLoader.build(this.context.mainModulePath))
       .instantiateExperiments(this.context.experimentName, this.context.experimentPaths.root);
     for (const [ i, experiment ] of experiments.entries()) {

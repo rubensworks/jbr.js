@@ -50,7 +50,7 @@ describe('TaskPrepare', () => {
       closeExperiment: jest.fn(),
       cleanupHandlers: [],
       logger: <any> new TestLogger(),
-      docker: <any> {},
+      docker: <any> { containerCreator: { removeLeftovers: jest.fn(async() => 0) }},
     };
     task = new TaskPrepare(
       context,
@@ -77,6 +77,14 @@ describe('TaskPrepare', () => {
   });
 
   describe('prepare', () => {
+    it('removes containers that an earlier jbr process left behind', async() => {
+      jest.mocked(context.docker.containerCreator.removeLeftovers).mockResolvedValue(2);
+      await task.prepare();
+      expect(context.docker.containerCreator.removeLeftovers).toHaveBeenCalledTimes(1);
+      expect(context.logger.info)
+        .toHaveBeenCalledWith('Removed 2 container(s) that an earlier jbr process left behind');
+    });
+
     it('prepares an experiment', async() => {
       await task.prepare();
       expect(experiment.prepare)
