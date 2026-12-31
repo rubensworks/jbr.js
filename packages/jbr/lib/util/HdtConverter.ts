@@ -1,6 +1,7 @@
 import type { ChildProcess } from 'node:child_process';
 import { spawn } from 'node:child_process';
 import * as Path from 'node:path';
+import { performance } from 'node:perf_hooks';
 import { getHeapStatistics } from 'node:v8';
 import * as fs from 'fs-extra';
 import type { ITaskContext } from '../task/ITaskContext';
@@ -21,6 +22,11 @@ export interface IHdtConverterOptions {
    * Defaults to half of the default Node.js heap size.
    */
   memoryBudget?: string;
+  /**
+   * The name of the dataset file in the generated directory, which may be compressed with gzip,
+   * such as dataset.nt.gz. Defaults to dataset.nt.
+   */
+  dataset?: string;
 }
 
 /**
@@ -104,19 +110,21 @@ export class HdtConverter {
     try {
       const temporaryHdt = Path.join(temporaryDirectory, 'dataset.hdt');
       const memoryBudgetArgs = this.options.memoryBudget ? [ '--memory-budget', this.options.memoryBudget ] : [];
-      await this.runHdtJs([
+      const createSeconds = await this.runHdtJs([
         'create',
-        Path.join(generated, 'dataset.nt'),
+        Path.join(generated, this.options.dataset ?? 'dataset.nt'),
         '-o',
         temporaryHdt,
         ...this.options.threads ? [ '--threads', String(this.options.threads) ] : [],
         ...memoryBudgetArgs,
       ], temporaryDirectory, Path.join(logs, `${this.scope}-hdt.txt`));
-      await this.runHdtJs(
+      this.context.logger.info(`  Created the HDT file in ${createSeconds} s`);
+      const indexSeconds = await this.runHdtJs(
         [ 'index', temporaryHdt, ...memoryBudgetArgs ],
         temporaryDirectory,
         Path.join(logs, `${this.scope}-hdt-index.txt`),
       );
+      this.context.logger.info(`  Created its index and counts file in ${indexSeconds} s`);
 
       // Remove the old HDT file first and move the new one last, so that an interrupted move causes a regeneration
       await fs.rm(Path.join(generated, 'dataset.hdt'), { force: true });
@@ -133,9 +141,10 @@ export class HdtConverter {
    * Run an hdt-js command in a child process.
    * @param args The hdt-js command and its arguments.
    * @param temporaryDirectory The directory for temporary files.
-   * @param logFilePath The file to write the output of the process to.
+   * @param logFilePath The file to write the output of the process to, followed by how long it took.
+   * @returns How long the process took, in seconds with one decimal.
    */
-  public async runHdtJs(args: string[], temporaryDirectory: string, logFilePath: string): Promise<void> {
+  public async runHdtJs(args: string[], temporaryDirectory: string, logFilePath: string): Promise<string> {
     // Only raise the heap, as lowering it below the default can make hdt-js run out of memory
     const heapSize = this.options.memoryBudget ?
       HdtConverter.HEAP_TO_MEMORY_BUDGET * HdtConverter.parseSize(this.options.memoryBudget) :
@@ -143,6 +152,7 @@ export class HdtConverter {
     const nodeArgs = heapSize > getHeapStatistics().heap_size_limit ?
         [ `--max-old-space-size=${Math.ceil(heapSize / 2 ** 20)}` ] :
         [];
+    const start = performance.now();
     const childProcess = spawn(process.execPath, [ ...nodeArgs, require.resolve('hdt-js/bin/hdt-js.js'), ...args ], {
       env: { ...process.env, TMPDIR: temporaryDirectory, TMP: temporaryDirectory, TEMP: temporaryDirectory },
       stdio: [ 'ignore', 'pipe', 'pipe' ],
@@ -153,16 +163,20 @@ export class HdtConverter {
     childProcess.stderr.pipe(log, { end: false });
 
     let exit: { code: number | null; signal: NodeJS.Signals | null };
+    let seconds: string;
     try {
       exit = await new Promise((resolve, reject) => {
         childProcess.on('error', reject);
         childProcess.on('close', (code, signal) => resolve({ code, signal }));
       });
+      seconds = ((performance.now() - start) / 1_000).toFixed(1);
+      log.write(`Took ${seconds} s\n`);
     } finally {
       await new Promise(resolve => log.end(resolve));
     }
     if (exit.code !== 0) {
       throw new Error(`HDT conversion with 'hdt-js ${args[0]}' failed with ${exit.signal ? `signal ${exit.signal}` : `exit code ${exit.code}`}, see ${logFilePath}`);
     }
+    return seconds;
   }
 }
