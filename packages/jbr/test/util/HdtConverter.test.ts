@@ -116,8 +116,8 @@ describe('HdtConverter', () => {
       await expect(countTriples(Path.join(generated, 'dataset.hdt'))).resolves.toBe(3);
       await expect(fs.pathExists(Path.join(generated, 'dataset.hdt.index.v1-1'))).resolves.toBe(true);
       await expect(fs.pathExists(Path.join(generated, 'dataset.hdt.counts'))).resolves.toBe(true);
-      await expect(fs.pathExists(Path.join(logs, 'test-hdt.txt'))).resolves.toBe(true);
-      await expect(fs.pathExists(Path.join(logs, 'test-hdt-index.txt'))).resolves.toBe(true);
+      await expect(fs.readFile(Path.join(logs, 'test-hdt.txt'), 'utf8')).resolves.toMatch(/Took \d+\.\d s\n$/u);
+      await expect(fs.readFile(Path.join(logs, 'test-hdt-index.txt'), 'utf8')).resolves.toMatch(/Took \d+\.\d s\n$/u);
       await expect(temporaryDirectories()).resolves.toEqual([]);
       expect(context.cleanupHandlers).toEqual([]);
       expect(context.logger.info).toHaveBeenCalledWith(`Converting test dataset to HDT`);
