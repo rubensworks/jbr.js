@@ -17406,7 +17406,7 @@ tar@7.5.20:
     minizlib "^3.1.0"
     yallist "^5.0.0"
 
-tar@^7.0.0, tar@^7.4.3, tar@^7.5.4:
+tar@^7.4.3, tar@^7.5.4:
   version "7.5.22"
   resolved "https://registry.yarnpkg.com/tar/-/tar-7.5.22.tgz#a696f998136e71487dc3f869a85bba2c67971ba9"
   integrity sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==
@@ -17416,6 +17416,11 @@ tar@^7.0.0, tar@^7.4.3, tar@^7.5.4:
     minipass "^7.1.2"
     minizlib "^3.1.0"
     yallist "^5.0.0"
+
+tar@^8.0.0:
+  version "8.2.4"
+  resolved "https://registry.yarnpkg.com/tar/-/tar-8.2.4.tgz#136bb97eed64e86da9febb24853740517f2e78d6"
+  integrity sha512-AuMVS/ogNu+hQOm99w0Xp5ploZmO7EbPxXEV7hwy3E5IWj5eRdoO8CaXRdHHhascsTVN7DcGrVTb/YWpOajjiw==
 
 test-exclude@^6.0.0:
   version "6.0.0"
